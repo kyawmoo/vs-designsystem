@@ -86,11 +86,41 @@ function whenEnds(after: string, self: Element, cb: (ms: number) => void): () =>
   return cancel;
 }
 
-const blocks = (c: Element) => Array.from(c.children) as HTMLElement[];
+type Marked = Element & { __vsCascadeMarked?: HTMLElement[] };
 
-function clean(c: Element) {
+/**
+ * The blocks: the direct children, or, with data-vs-cascade-items, the elements inside the container that match that selector (several
+ * grids in one flow). A match inside another match is left out (no double fade). A selector that is not valid falls back to the children.
+ */
+function blocks(c: Element): HTMLElement[] {
+  const children = Array.from(c.children) as HTMLElement[];
+  const sel = c.getAttribute('data-vs-cascade-items');
+  if (!sel) return children;
+  let all: HTMLElement[];
+  try {
+    all = Array.from(c.querySelectorAll(sel)) as HTMLElement[];
+  } catch {
+    warn(`"${sel}" is not a valid selector; using the direct children`);
+    return children;
+  }
+  return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
+}
+
+/** With data-vs-cascade-items the CSS animates only the elements marked data-vs-cascade-item, so the blocks are marked here. */
+function mark(c: Marked) {
+  if (!c.hasAttribute('data-vs-cascade-items')) return;
+  const list = blocks(c);
+  for (const el of list) el.setAttribute('data-vs-cascade-item', '');
+  c.__vsCascadeMarked = (c.__vsCascadeMarked || []).concat(list);
+}
+
+function clean(c: Marked) {
   c.removeAttribute('data-vs-cascade-state');
-  for (const el of blocks(c)) el.style.removeProperty('--vs-cascade-delay');
+  for (const el of blocks(c).concat(c.__vsCascadeMarked || [])) {
+    el.style.removeProperty('--vs-cascade-delay');
+    el.removeAttribute('data-vs-cascade-item');
+  }
+  c.__vsCascadeMarked = [];
 }
 
 /** Plays the cascade of one container (the attributes say its name, what it waits for and its offset). Returns a stop function. */
@@ -123,6 +153,7 @@ export function playCascade(container: HTMLElement): () => void {
 
   const start = () => {
     const items = blocks(c);
+    mark(c); // blocks added while it waited
     const order = cascadeReadingOrder(items.map((el) => {
       const r = el.getBoundingClientRect();
       return { top: r.top, left: r.left, height: r.height };
@@ -147,6 +178,7 @@ export function playCascade(container: HTMLElement): () => void {
     return () => {};
   }
   c.setAttribute('data-vs-cascade-state', 'waiting');
+  mark(c);
   const stop = () => finish(c.getAttribute('data-vs-cascade-state') === 'waiting');
   running.set(c, stop);
   stopWait = whenEnds(after, c, (remaining) => {

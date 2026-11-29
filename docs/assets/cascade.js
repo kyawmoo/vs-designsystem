@@ -11,6 +11,8 @@
  *   data-vs-cascade-after   "reveal" (default): start when the Reveal curtain has ended, at once if the page has none.
  *                           "none": start at once. Any other name: start when the cascade of that name has ended.
  *   data-vs-cascade-offset  optional whole ms added to that moment; negative starts earlier, so the two overlap.
+ *   data-vs-cascade-items   optional CSS selector: the blocks are the elements inside the container that match it, instead of the
+ *                           direct children, so several grids play as one flow (e.g. ".stats > *, .grid > *"). Not valid: children.
  * Then load this script in <head> (a normal blocking script) and call VsCascade.auto() right after it:
  *   <script src="/path/to/cascade.js"></script><script>VsCascade.auto();</script>
  * It hides each cascade as the page is parsed and starts them all at DOMContentLoaded. A script at the end of <body> is NOT enough:
@@ -162,13 +164,32 @@
     if (typeof console !== 'undefined' && console.warn) console.warn('VsCascade: ' + msg);
   }
 
+  // The blocks: the direct children, or, with data-vs-cascade-items, the elements inside the container that match that selector (several
+  // grids in one flow). A match inside another match is left out (no double fade). A selector that is not valid falls back to the children.
   function blocks(container) {
-    return Array.prototype.slice.call(container.children);
+    var children = Array.prototype.slice.call(container.children);
+    var sel = container.getAttribute('data-vs-cascade-items');
+    if (!sel) return children;
+    var all;
+    try { all = Array.prototype.slice.call(container.querySelectorAll(sel)); } catch (e) { warn('"' + sel + '" is not a valid selector; using the direct children'); return children; }
+    return all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
+  }
+
+  // With data-vs-cascade-items the CSS animates only the elements marked data-vs-cascade-item, so the blocks are marked here.
+  function mark(container) {
+    if (!container.hasAttribute('data-vs-cascade-items')) return;
+    var list = blocks(container);
+    list.forEach(function (el) { el.setAttribute('data-vs-cascade-item', ''); });
+    container.__vsCascadeMarked = (container.__vsCascadeMarked || []).concat(list);
   }
 
   function clean(container) {
     container.removeAttribute('data-vs-cascade-state');
-    blocks(container).forEach(function (el) { el.style.removeProperty('--vs-cascade-delay'); });
+    blocks(container).concat(container.__vsCascadeMarked || []).forEach(function (el) {
+      el.style.removeProperty('--vs-cascade-delay');
+      el.removeAttribute('data-vs-cascade-item');
+    });
+    container.__vsCascadeMarked = [];
   }
 
   function play(container) {
@@ -197,6 +218,7 @@
 
     function start() {
       var items = blocks(container);
+      mark(container); // blocks added while it waited
       var order = readingOrder(items.map(function (el) { var r = el.getBoundingClientRect(); return { top: r.top, left: r.left, height: r.height }; }));
       var delays = cascadeDelays(order.length, {
         firstGap: token(container, '--vs-motion-cascade-first-gap', DEFAULTS.firstGap),
@@ -218,6 +240,7 @@
       return function () {};
     }
     container.setAttribute('data-vs-cascade-state', 'waiting');
+    mark(container);
     function stop() { finish(container.getAttribute('data-vs-cascade-state') === 'waiting'); }
     if (running) running.set(container, stop);
     stopWait = whenEnds(after, container, function (remaining) {
@@ -244,17 +267,21 @@
       else playAll();
       return;
     }
-    var mark = function (el) {
+    var onAdded = function (el) {
       if (el.nodeType !== 1) return;
       var list = el.matches && el.matches('[data-vs-cascade]') ? [el] : [];
       if (el.querySelectorAll) list = list.concat(Array.prototype.slice.call(el.querySelectorAll('[data-vs-cascade]')));
       list.forEach(function (c) { if (!c.hasAttribute('data-vs-cascade-state')) c.setAttribute('data-vs-cascade-state', 'waiting'); });
+      // A block of an items cascade is hidden only once it is marked: mark it as soon as it is parsed.
+      var host = el.closest ? el.closest('[data-vs-cascade-items]') : null;
+      if (host && host.getAttribute('data-vs-cascade-state') === 'waiting') mark(host);
+      list.forEach(function (c) { if (c.hasAttribute('data-vs-cascade-items')) mark(c); });
     };
     var observer = new MutationObserver(function (records) {
-      records.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, mark); });
+      records.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, onAdded); });
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
-    mark(document.documentElement);
+    onAdded(document.documentElement);
     document.addEventListener('DOMContentLoaded', function () {
       observer.disconnect();
       playAll();

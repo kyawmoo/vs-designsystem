@@ -236,6 +236,55 @@ export function cascadeRuntimeSuite(label: string, getPlay: () => Play) {
       expect(state(a)).toBe('done');
     });
 
+    it('items: the blocks are the matches inside several grids, in one flow; the grids themselves are not animated', () => {
+      const a = box('a', 0, { 'data-vs-cascade-after': 'none', 'data-vs-cascade-items': '.g > *' });
+      a.innerHTML = '<div class="g"><p>1</p><p>2</p></div><div class="g"><p>3</p></div>';
+      play(a);
+      const grids = Array.from(a.children) as HTMLElement[];
+      const cards = Array.from(a.querySelectorAll('p')) as HTMLElement[];
+      expect(cards.map((c) => c.hasAttribute('data-vs-cascade-item'))).toEqual([true, true, true]);
+      expect(grids.map((g) => g.hasAttribute('data-vs-cascade-item'))).toEqual([false, false]);
+      expect(cards.map((c) => c.style.getPropertyValue('--vs-cascade-delay'))).toEqual(['0ms', '180ms', '333ms']); // one flow, not 0/180 + 0
+      vi.advanceTimersByTime(END3);
+      expect(state(a)).toBe('done');
+      expect(cards.some((c) => c.hasAttribute('data-vs-cascade-item') || c.style.getPropertyValue('--vs-cascade-delay'))).toBe(false);
+    });
+
+    it('items: a match inside another match is left out (no double fade)', () => {
+      const a = box('a', 0, { 'data-vs-cascade-after': 'none', 'data-vs-cascade-items': '.card' });
+      a.innerHTML = '<div class="card" id="outer"><div class="card" id="inner"></div></div><div class="card" id="other"></div>';
+      play(a);
+      expect(['outer', 'inner', 'other'].map((id) => a.querySelector('#' + id)!.hasAttribute('data-vs-cascade-item'))).toEqual([true, false, true]);
+    });
+
+    it('items: a selector that is not valid falls back to the direct children, with a warning, no throw', () => {
+      const a = box('a', 2, { 'data-vs-cascade-after': 'none', 'data-vs-cascade-items': '>>>' });
+      expect(() => play(a)).not.toThrow();
+      expect(Array.from(a.children).map((c) => c.hasAttribute('data-vs-cascade-item'))).toEqual([true, true]);
+      expect(warn).toHaveBeenCalled();
+    });
+
+    it('items: a block added while it waits is marked when it starts', () => {
+      const curtain = document.createElement('div');
+      curtain.className = 'vs-reveal-curtain';
+      document.body.appendChild(curtain);
+      const a = box('a', 0, { 'data-vs-cascade-items': '.g > *' });
+      a.innerHTML = '<div class="g"><p></p></div>';
+      play(a);
+      const late = document.createElement('p');
+      a.querySelector('.g')!.appendChild(late);
+      vi.advanceTimersByTime(1050);
+      expect(state(a)).toBe('playing');
+      expect(late.hasAttribute('data-vs-cascade-item')).toBe(true);
+      expect(late.style.getPropertyValue('--vs-cascade-delay')).toBe('180ms');
+    });
+
+    it('items with no match: done at once, nothing hidden', () => {
+      const a = box('a', 2, { 'data-vs-cascade-after': 'none', 'data-vs-cascade-items': '.none' });
+      play(a);
+      expect(state(a)).toBe('done');
+    });
+
     it('vs-cascade:start tells when it starts and how long it runs', () => {
       const a = box('a', 3, { 'data-vs-cascade-after': 'none' });
       const seen: unknown[] = [];

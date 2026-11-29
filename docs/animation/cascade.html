@@ -32,7 +32,7 @@
   <div class="vs-docs-canvas">
   <div class="vs-docs-content">
     <h2>Demo</h2>
-    <p>Five steps in order: the curtain, the page title, the stat row, the widget grid (it starts 200 ms before the stats end, so the two overlap), then the chart. Press Replay to see it again; make the window narrow to see the order follow the rows.</p>
+    <p>Five steps in order: the curtain, the page title, the stat row, the widgets (two grids with different columns played as one flow with <code>items</code>; it starts 200 ms before the stats end, so the two overlap), then the chart. Press Replay to see it again; make the window narrow to see the order follow the rows.</p>
     <div class="vs-docs-preview" style="display:block">
       <iframe class="demo-frame" src="/assets/cascade-demo.html" title="Cascade demo"></iframe>
     </div>
@@ -57,6 +57,7 @@
         <tr><td><code>after="reveal"</code> (default)</td><td>Starts when the Reveal curtain has ended. On a page without a curtain it starts at once.</td></tr>
         <tr><td><code>after="none"</code></td><td>Starts at once, even under a curtain.</td></tr>
         <tr><td><code>after="widgets"</code></td><td>Starts when the cascade named <code>widgets</code> has ended (its last block has finished).</td></tr>
+        <tr><td><code>items</code></td><td>Optional CSS selector. The blocks are the elements inside the container that match it, instead of its direct children, so <strong>several grids play as one flow</strong> in reading order and keep speeding up to the end (for example <code>.kpis &gt; *, .grid &gt; *</code>). The grids themselves do not move. A match inside another match is left out; a selector that is not valid falls back to the children.</td></tr>
         <tr><td><code>offset</code></td><td>Whole ms added to that moment. Negative starts earlier, so it overlaps the end of the one it follows (the demo uses <code>-200</code>).</td></tr>
       </tbody>
     </table>
@@ -72,7 +73,7 @@
 <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"/path/to/cascade.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
 <span class="tag">&lt;script&gt;</span>VsCascade.auto();<span class="tag">&lt;/script&gt;</span></div>
     <p><strong>Put the script in <code>&lt;head&gt;</code>, not at the end of <code>&lt;body&gt;</code>.</strong> The browser can paint the page while it is still downloading a script at the end of the body, so the blocks would flash before they hide (seen in Chromium while building this).</p>
-    <p>Without Blade, write the attributes yourself: <code>data-vs-cascade</code>, <code>data-vs-cascade-name</code>, <code>data-vs-cascade-after</code>, <code>data-vs-cascade-offset</code>. <code>VsCascade.play(container)</code> plays one container (calling it again replays it); <code>playAll(root?)</code> plays every container, for content drawn later (call it in the same task that inserts the markup). Both return a function that stops the cascade and shows every block at once. <code>&lt;x-vs-cascade&gt;</code> props: <code>as</code> (div, section, main, ul, ol, article, aside, header, footer, nav), <code>name</code>, <code>after</code>, <code>offset</code>, <code>:play="false"</code>; a name or after that is not valid is dropped.</p>
+    <p>Without Blade, write the attributes yourself: <code>data-vs-cascade</code>, <code>data-vs-cascade-name</code>, <code>data-vs-cascade-after</code>, <code>data-vs-cascade-offset</code>. <code>VsCascade.play(container)</code> plays one container (calling it again replays it); <code>playAll(root?)</code> plays every container, for content drawn later (call it in the same task that inserts the markup). Both return a function that stops the cascade and shows every block at once. Several grids in one flow: <code>data-vs-cascade-items=".grid &gt; *"</code>. <code>&lt;x-vs-cascade&gt;</code> props: <code>as</code> (div, section, main, ul, ol, article, aside, header, footer, nav), <code>name</code>, <code>after</code>, <code>offset</code>, <code>items</code> (at most 200 characters), <code>:play="false"</code>; a name or after that is not valid is dropped.</p>
 
     <h2>Usage: React</h2>
     <div class="vs-docs-code-block"><span class="tag">import</span> { Cascade } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
@@ -84,7 +85,7 @@
       <thead><tr><th>Prop</th><th>Values</th></tr></thead>
       <tbody>
         <tr><td><code>as</code></td><td>The element to render, default <code>div</code>. The container is this element (use it as your grid), not a wrapper.</td></tr>
-        <tr><td><code>name</code>, <code>after</code>, <code>offset</code></td><td>As in the table above. <code>after</code> defaults to <code>'reveal'</code>.</td></tr>
+        <tr><td><code>name</code>, <code>after</code>, <code>offset</code>, <code>items</code></td><td>As in the table above. <code>after</code> defaults to <code>'reveal'</code>.</td></tr>
         <tr><td><code>play</code></td><td>Default <code>true</code>, read once when it mounts. <code>false</code>: plain blocks.</td></tr>
         <tr><td>others</td><td>Passed to the element (<code>className</code>, <code>style</code>, <code>aria-*</code>, …).</td></tr>
       </tbody>
@@ -98,6 +99,7 @@
       <li><strong>Reduced motion.</strong> With <code>prefers-reduced-motion: reduce</code> nothing waits and nothing moves; every block is shown at once.</li>
       <li><strong>Keyboard.</strong> The waiting state is also <code>visibility: hidden</code> (first keyframe only), so a block that is not shown yet cannot take focus.</li>
       <li><strong>Only opacity and transform move</strong>, so the layout never shifts.</li>
+      <li><strong>Grids in one flow.</strong> With <code>items</code>, the grid elements are not animated, so give them no background or border of their own (or that frame shows before its cards).</li>
       <li><strong>Blocks added later</strong> (a list that grows while it plays) appear at once; after the end, the blocks are plain and a re-render does not replay it.</li>
       <li><strong>Events.</strong> <code>vs-cascade:start</code> (<code>{ name, endsIn }</code>) and <code>vs-cascade:end</code> (<code>{ name }</code>) on <code>document</code>, for code of your own.</li>
       <li><strong>Loading speed.</strong> Like Reveal, a block is not visible until its turn. Do not put the largest content of a page that is judged on loading speed (a public shop or blog page) inside a cascade.</li>

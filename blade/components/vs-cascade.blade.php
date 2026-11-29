@@ -12,6 +12,8 @@
       name    optional; letters, digits, - and _ only (anything else is dropped). Unique on the page. Other cascades use it in `after`.
       after   reveal (default: after the <x-vs-reveal> curtain, at once if the page has none) | none (at once) | the name of a cascade
       offset  whole ms added to that moment (default 0); negative starts earlier, so the two overlap
+      items   optional CSS selector (at most 200 characters): the blocks are the elements inside that match it, instead of the
+              direct children, so several grids play as one flow (e.g. ".stats > *, .grid > *")
       play    bool (default: true) — false renders the container with plain blocks
     Slot: the blocks. Other attributes (class, id, aria-*) are passed to the container.
 --}}
@@ -20,6 +22,7 @@
     'name' => null,
     'after' => 'reveal',
     'offset' => 0,
+    'items' => null,
     'play' => true,
 ])
 
@@ -28,11 +31,13 @@
     $safeName = is_string($name) && preg_match('/^[A-Za-z0-9_-]+$/', $name) === 1 ? $name : null;
     $safeAfter = is_string($after) && preg_match('/^[A-Za-z0-9_-]+$/', $after) === 1 ? $after : 'reveal';
     $safeOffset = is_numeric($offset) ? (int) round((float) $offset) : 0;
+    $safeItems = is_string($items) && trim($items) !== '' && strlen($items) <= 200 ? trim($items) : null;
     $data = $play ? array_filter([
         'data-vs-cascade' => '',
         'data-vs-cascade-name' => $safeName,
         'data-vs-cascade-after' => $safeAfter,
         'data-vs-cascade-offset' => $safeOffset !== 0 ? (string) $safeOffset : null,
+        'data-vs-cascade-items' => $safeItems,
     ], fn ($v) => $v !== null) : [];
 @endphp
 

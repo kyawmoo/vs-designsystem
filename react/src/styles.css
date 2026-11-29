@@ -2456,20 +2456,24 @@
 /*
  * Cascade: the blocks of a container appear one by one in reading order (top row first, left to right), slowly at first and then
  * faster and faster. The script (blade/cascade.js, or the React <Cascade>) decides when it starts and gives each block its delay
- * (--vs-cascade-delay); this CSS only animates. The direct children of the container are the blocks.
+ * (--vs-cascade-delay); this CSS only animates. The direct children of the container are the blocks; with data-vs-cascade-items
+ * (several grids in one flow) the blocks are the elements the script marked data-vs-cascade-item.
  * - waiting: the blocks are held at the first keyframe (paused), so they stay hidden until the step they wait for has ended.
  * - playing: the same animation runs; each block starts after its own delay.
  * - done (or no state): no animation at all, the blocks are plain.
  * Content is hidden only INSIDE the keyframes: without the script, with the animation off (reduced motion) or after the end, the
  * blocks are simply visible. The first keyframe is also visibility: hidden, so a block that is not shown yet cannot take focus.
  */
-[data-vs-cascade-state='waiting'] > *,
-[data-vs-cascade-state='playing'] > * {
+[data-vs-cascade-state='waiting']:not([data-vs-cascade-items]) > *,
+[data-vs-cascade-state='playing']:not([data-vs-cascade-items]) > *,
+[data-vs-cascade-state='waiting'] [data-vs-cascade-item],
+[data-vs-cascade-state='playing'] [data-vs-cascade-item] {
   animation: vs-cascade-in var(--vs-motion-cascade-duration) var(--vs-motion-ease-decelerate) backwards;
   animation-delay: var(--vs-cascade-delay, 0ms);
 }
 
-[data-vs-cascade-state='waiting'] > * {
+[data-vs-cascade-state='waiting']:not([data-vs-cascade-items]) > *,
+[data-vs-cascade-state='waiting'] [data-vs-cascade-item] {
   animation-play-state: paused;
 }
 
@@ -2479,7 +2483,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-vs-cascade-state] > * {
+  [data-vs-cascade-state] > *,
+  [data-vs-cascade-state] [data-vs-cascade-item] {
     animation: none;
   }
 }

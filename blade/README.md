@@ -180,7 +180,7 @@ CSS and tokens (`--vs-motion-text-duration`, `--vs-motion-text-stagger`) are in 
 
 The blocks (direct children) appear one by one in reading order, slowly at first and then faster and faster. `after`
 (`reveal` default, `none`, or another cascade's `name`) and `offset` (ms, negative overlaps) put several cascades in
-order. Needs `blade/cascade.js` and the `vs-cascade` block of `components.css` (tokens `--vs-motion-cascade-*`). Invalid
+order. `items=".grid > *"` plays the cards of several grids as one flow. Needs `blade/cascade.js` and the `vs-cascade` block of `components.css` (tokens `--vs-motion-cascade-*`). Invalid
 `as` falls back to `div`; an invalid `name` / `after` is dropped. Docs: `docs/animation/cascade.html`.
 
 ### `<x-vs-animated-number>`
