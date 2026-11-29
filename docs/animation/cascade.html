@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cascade — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/demo-kit.css">
+<style>
+  .demo-frame { width: 100%; height: 640px; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-sm); background: var(--vs-color-background); }
+</style>
+</head>
+<body data-page="cascade">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Animation &amp; Effects <strong>//</strong> Cascade</p>
+    <h1>Cascade</h1>
+    <p class="vs-docs-hero-lede">
+      The blocks of a page appear one by one in reading order: the top row first, left to right, then the next row. They come
+      slowly at first and then faster and faster. Several cascades on one page play in order: each one can wait until another one,
+      or the page-opening Reveal curtain, has ended. The animation is plain CSS (the <code>vs-cascade</code> block in
+      <code>react/src/styles.css</code> and <code>blade/components.css</code>, kept equal by <code>check-tokens</code>), timed by
+      the <code>--vs-motion-cascade-*</code> tokens; a small script decides when each cascade starts.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Demo</h2>
+    <p>Five steps in order: the curtain, the page title, the stat row, the widget grid (it starts 200 ms before the stats end, so the two overlap), then the chart. Press Replay to see it again; make the window narrow to see the order follow the rows.</p>
+    <div class="vs-docs-preview" style="display:block">
+      <iframe class="demo-frame" src="/assets/cascade-demo.html" title="Cascade demo"></iframe>
+    </div>
+
+    <h2>The timing</h2>
+    <table class="vs-docs-table">
+      <thead><tr><th>Block</th><th>Starts (default tokens)</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>0 ms: when the cascade starts</td></tr>
+        <tr><td>2nd, 3rd, 4th, 5th</td><td>180, 333, 463, 574 ms: each gap is <code>--vs-motion-cascade-ratio</code> (0.85) of the one before it, so the blocks come faster and faster</td></tr>
+        <tr><td>Later blocks</td><td>The gap never gets shorter than <code>--vs-motion-cascade-min-gap</code> (30 ms)</td></tr>
+        <tr><td>Many blocks</td><td>No block starts later than <code>--vs-motion-cascade-max-total</code> (1500 ms); the rest start together, so a long list never makes the viewer wait. 14 blocks take about 1.5 s in all (1059 ms + 420 ms).</td></tr>
+      </tbody>
+    </table>
+    <p>The order is measured on the screen when the cascade starts, not taken from the markup, so it follows the rows whatever the column count (a phone shows one column: top to bottom). Blocks of different heights in one row stay in that row. The order is left to right.</p>
+
+    <h2>Putting animations in order</h2>
+    <table class="vs-docs-table">
+      <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>Optional. Letters, digits, <code>-</code> and <code>_</code>. Unique on the page. Other cascades use it in <code>after</code>.</td></tr>
+        <tr><td><code>after="reveal"</code> (default)</td><td>Starts when the Reveal curtain has ended. On a page without a curtain it starts at once.</td></tr>
+        <tr><td><code>after="none"</code></td><td>Starts at once, even under a curtain.</td></tr>
+        <tr><td><code>after="widgets"</code></td><td>Starts when the cascade named <code>widgets</code> has ended (its last block has finished).</td></tr>
+        <tr><td><code>offset</code></td><td>Whole ms added to that moment. Negative starts earlier, so it overlaps the end of the one it follows (the demo uses <code>-200</code>).</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Any component can take part:</strong> a cascade with one child is a "show this after that" wrapper, for example a chart that should appear after the widget grid.</p>
+
+    <h2>Usage: plain HTML and Blade</h2>
+    <div class="vs-docs-code-block"><span class="cmt">&lt;!-- the direct children of the container are the blocks --&gt;</span>
+<span class="tag">&lt;x-vs-cascade</span> <span class="attr">name</span>=<span class="str">"stats"</span> <span class="attr">class</span>=<span class="str">"stat-row"</span><span class="tag">&gt;</span> …stat cards… <span class="tag">&lt;/x-vs-cascade&gt;</span>
+<span class="tag">&lt;x-vs-cascade</span> <span class="attr">name</span>=<span class="str">"widgets"</span> <span class="attr">after</span>=<span class="str">"stats"</span> <span class="attr">:offset</span>=<span class="str">"-200"</span> <span class="attr">class</span>=<span class="str">"widget-grid"</span><span class="tag">&gt;</span> …widgets… <span class="tag">&lt;/x-vs-cascade&gt;</span>
+<span class="tag">&lt;x-vs-cascade</span> <span class="attr">after</span>=<span class="str">"widgets"</span><span class="tag">&gt;</span><span class="tag">&lt;div&gt;</span>…chart…<span class="tag">&lt;/div&gt;</span><span class="tag">&lt;/x-vs-cascade&gt;</span>
+
+<span class="cmt">&lt;!-- once, in &lt;head&gt;: it hides each cascade as the page is parsed and starts them at DOMContentLoaded --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"/path/to/cascade.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;script&gt;</span>VsCascade.auto();<span class="tag">&lt;/script&gt;</span></div>
+    <p><strong>Put the script in <code>&lt;head&gt;</code>, not at the end of <code>&lt;body&gt;</code>.</strong> The browser can paint the page while it is still downloading a script at the end of the body, so the blocks would flash before they hide (seen in Chromium while building this).</p>
+    <p>Without Blade, write the attributes yourself: <code>data-vs-cascade</code>, <code>data-vs-cascade-name</code>, <code>data-vs-cascade-after</code>, <code>data-vs-cascade-offset</code>. <code>VsCascade.play(container)</code> plays one container (calling it again replays it); <code>playAll(root?)</code> plays every container, for content drawn later (call it in the same task that inserts the markup). Both return a function that stops the cascade and shows every block at once. <code>&lt;x-vs-cascade&gt;</code> props: <code>as</code> (div, section, main, ul, ol, article, aside, header, footer, nav), <code>name</code>, <code>after</code>, <code>offset</code>, <code>:play="false"</code>; a name or after that is not valid is dropped.</p>
+
+    <h2>Usage: React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { Cascade } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;Cascade</span> <span class="attr">name</span>=<span class="str">"stats"</span> <span class="attr">className</span>=<span class="str">"stat-row"</span><span class="tag">&gt;</span>{stats.map(…)}<span class="tag">&lt;/Cascade&gt;</span>
+<span class="tag">&lt;Cascade</span> <span class="attr">name</span>=<span class="str">"widgets"</span> <span class="attr">after</span>=<span class="str">"stats"</span> <span class="attr">offset</span>={-200} <span class="attr">className</span>=<span class="str">"widget-grid"</span><span class="tag">&gt;</span>{widgets.map(…)}<span class="tag">&lt;/Cascade&gt;</span>
+<span class="tag">&lt;Cascade</span> <span class="attr">after</span>=<span class="str">"widgets"</span><span class="tag">&gt;</span><span class="tag">&lt;SalesChart /&gt;</span><span class="tag">&lt;/Cascade&gt;</span></div>
+    <table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th></tr></thead>
+      <tbody>
+        <tr><td><code>as</code></td><td>The element to render, default <code>div</code>. The container is this element (use it as your grid), not a wrapper.</td></tr>
+        <tr><td><code>name</code>, <code>after</code>, <code>offset</code></td><td>As in the table above. <code>after</code> defaults to <code>'reveal'</code>.</td></tr>
+        <tr><td><code>play</code></td><td>Default <code>true</code>, read once when it mounts. <code>false</code>: plain blocks.</td></tr>
+        <tr><td>others</td><td>Passed to the element (<code>className</code>, <code>style</code>, <code>aria-*</code>, …).</td></tr>
+      </tbody>
+    </table>
+    <p>It plays once, when it mounts; give it a new <code>key</code> to replay. A React cascade and a Blade cascade on the same page can wait for each other (same attributes and events). <code>cascadeDelays(count, timing?)</code> and <code>cascadeReadingOrder(boxes)</code> are exported if you need the numbers.</p>
+
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>Content is never hidden by a base rule.</strong> The hidden state exists only inside the keyframes; without the script, with JavaScript off or after the end, the blocks are simply visible.</li>
+      <li><strong>Never stuck hidden.</strong> An <code>after</code> that names no cascade on the page, or a name that is not valid, starts at once (with a console warning). A wait in a circle (A after B, B after A) ends after at most 5 s.</li>
+      <li><strong>Reduced motion.</strong> With <code>prefers-reduced-motion: reduce</code> nothing waits and nothing moves; every block is shown at once.</li>
+      <li><strong>Keyboard.</strong> The waiting state is also <code>visibility: hidden</code> (first keyframe only), so a block that is not shown yet cannot take focus.</li>
+      <li><strong>Only opacity and transform move</strong>, so the layout never shifts.</li>
+      <li><strong>Blocks added later</strong> (a list that grows while it plays) appear at once; after the end, the blocks are plain and a re-render does not replay it.</li>
+      <li><strong>Events.</strong> <code>vs-cascade:start</code> (<code>{ name, endsIn }</code>) and <code>vs-cascade:end</code> (<code>{ name }</code>) on <code>document</code>, for code of your own.</li>
+      <li><strong>Loading speed.</strong> Like Reveal, a block is not visible until its turn. Do not put the largest content of a page that is judged on loading speed (a public shop or blog page) inside a cascade.</li>
+    </ul>
+
+    <h2>Tokens</h2>
+    <table class="vs-docs-table">
+      <thead><tr><th>Token</th><th>Default</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--vs-motion-cascade-duration</code></td><td>420ms</td><td>How long one block takes to fade in and rise.</td></tr>
+        <tr><td><code>--vs-motion-cascade-first-gap</code></td><td>180ms</td><td>Gap between the first and the second block.</td></tr>
+        <tr><td><code>--vs-motion-cascade-ratio</code></td><td>0.85</td><td>Each gap is this much of the one before it (more than 0, at most 1).</td></tr>
+        <tr><td><code>--vs-motion-cascade-min-gap</code></td><td>30ms</td><td>The shortest gap.</td></tr>
+        <tr><td><code>--vs-motion-cascade-max-total</code></td><td>1500ms</td><td>The latest a block can start after the first one.</td></tr>
+        <tr><td><code>--vs-motion-ease-decelerate</code>, <code>--vs-motion-rise-distance</code></td><td>shared with Reveal</td><td>The easing and how far a block rises.</td></tr>
+      </tbody>
+    </table>
+    <p>The tokens are read on the container, so one cascade can have its own timing (set them in its <code>style</code> or class). The default times are an <strong>Estimate</strong> chosen from the proof of concept; they were not tested with users.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

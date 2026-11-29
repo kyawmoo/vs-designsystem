@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - Cascade animation (blocks one by one, faster and faster, in order)
+
+- Asked: Master KMO: a new animation; the blocks of a page appear one by one from the top left, row by row, slow at first and then faster. Several animations on one page must be put in order ("which animation after which component"). A low-fi POC was approved first.
+- Changed: new tokens `--vs-motion-cascade-*` (duration, first-gap, ratio, min-gap, max-total; tokens.json, check-tokens shapes); CSS block `vs-cascade` (React and Blade, kept equal by check-tokens); `blade/cascade.js` (`VsCascade.play` / `playAll`, docs copy) and the React `Cascade` (`cascadeTiming.ts`, `cascadeRuntime.ts`, same protocol so React and Blade cascades can wait for each other); `<x-vs-cascade>`; `name` / `after` (`reveal` default, `none`, a name) / `offset`; never stuck hidden (missing name at once, circle after 5 s). Shared fixtures, one behaviour suite for both runtimes, React tests; docs page `animation/cascade.html` + demo + menu.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox (only Chromium here); the Blade component inside Laravel.
+
+---
+
 ## 2026-11-29 - ChoiceChips and StatGrid (decision 2a)
 
 - Asked: Master KMO (2a): move the reports site's phone stand-ins PhoneChips and PhoneStatGrid into the DS as they are.

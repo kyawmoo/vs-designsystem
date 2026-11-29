@@ -167,6 +167,22 @@ is escaped; words stay together so the title can wrap; letters are grapheme clus
 CSS and tokens (`--vs-motion-text-duration`, `--vs-motion-text-stagger`) are in `blade/components.css` and
 `tokens.css`; a site that copies the CSS must also have those two tokens. Docs: `docs/animation/reveal.html`.
 
+### `<x-vs-cascade>` (29 Nov 2026)
+
+```blade
+<x-vs-cascade name="stats" class="stat-row">...stat cards...</x-vs-cascade>
+<x-vs-cascade name="widgets" after="stats" :offset="-200" class="widget-grid">...widgets...</x-vs-cascade>
+
+{{-- once, in <head> (not at the end of <body>: the blocks could flash before it loads) --}}
+<script src="/path/to/cascade.js"></script>
+<script>VsCascade.auto();</script>
+```
+
+The blocks (direct children) appear one by one in reading order, slowly at first and then faster and faster. `after`
+(`reveal` default, `none`, or another cascade's `name`) and `offset` (ms, negative overlaps) put several cascades in
+order. Needs `blade/cascade.js` and the `vs-cascade` block of `components.css` (tokens `--vs-motion-cascade-*`). Invalid
+`as` falls back to `div`; an invalid `name` / `after` is dropped. Docs: `docs/animation/cascade.html`.
+
 ### `<x-vs-animated-number>`
 
 ```blade

@@ -155,6 +155,10 @@ export { Reveal, RevealItem, RevealText } from './components/Reveal';
 export type { RevealProps, RevealItemProps, RevealTextProps, RevealVariant } from './components/Reveal';
 
 export { RewindItem } from './components/RewindItem';
+export { Cascade } from './components/Cascade';
+export type { CascadeProps } from './components/Cascade';
+export { cascadeDelays, cascadeReadingOrder, CASCADE_DEFAULTS, CASCADE_MAX_WAIT_MS } from './components/cascadeTiming';
+export type { CascadeTiming, CascadeBox } from './components/cascadeTiming';
 export type { RewindItemProps } from './components/RewindItem';
 export { rewindIndexes, isRewindDay, rewindMaxSteps, REWIND_DEFAULT_MAX_STEPS, REWIND_HARD_MAX_STEPS } from './components/rewindOrder';
 

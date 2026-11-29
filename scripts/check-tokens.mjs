@@ -11,6 +11,8 @@
 //     under reduced motion; docs/assets/rewind-reveal.js is an exact copy of blade/rewind-reveal.js
 //  9. the Live dot CSS block (vs-live-dot:start ... vs-live-dot:end) is identical in both files, reads only existing tokens and stops
 //     the ripple under reduced motion
+// 10. the Cascade CSS block (vs-cascade:start ... vs-cascade:end) is identical in both files, reads only existing tokens, is switched
+//     off under reduced motion; docs/assets/cascade.js is an exact copy of blade/cascade.js
 //  7. the Reveal CSS block (vs-reveal:start ... vs-reveal:end) is identical in react/src/styles.css and blade/components.css,
 //     and every --vs-* token it reads exists
 import { readFileSync } from 'node:fs';
@@ -200,7 +202,7 @@ needRule('.vs-line-chart-legend--bottom', 'margin-top: 0.5rem');
 needRule('.vs-line-chart-legend--bottom.vs-line-chart-legend--end', 'justify-content: flex-end');
 
 // Motion tokens (page-opening Reveal). Shape check, and tokens.json must say the same as tokens.css.
-const MOTION = { 'duration-curtain': /^\d+ms$/, 'duration-enter': /^\d+ms$/, 'delay-body': /^\d+ms$/, 'ease-standard': /^cubic-bezier\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)$/, 'ease-decelerate': /^cubic-bezier\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)$/, 'rise-distance': /^\d+px$/, 'text-duration': /^\d+ms$/, 'text-stagger': /^\d+ms$/, 'rewind-duration': /^\d+ms$/, 'rewind-step': /^\d+ms$/ };
+const MOTION = { 'duration-curtain': /^\d+ms$/, 'duration-enter': /^\d+ms$/, 'delay-body': /^\d+ms$/, 'ease-standard': /^cubic-bezier\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)$/, 'ease-decelerate': /^cubic-bezier\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)$/, 'rise-distance': /^\d+px$/, 'text-duration': /^\d+ms$/, 'text-stagger': /^\d+ms$/, 'rewind-duration': /^\d+ms$/, 'rewind-step': /^\d+ms$/, 'cascade-duration': /^\d+ms$/, 'cascade-first-gap': /^\d+ms$/, 'cascade-ratio': /^(0?\.\d+|1(\.0+)?)$/, 'cascade-min-gap': /^\d+ms$/, 'cascade-max-total': /^\d+ms$/ };
 let tokensJson = {};
 try { tokensJson = JSON.parse(read('tokens/tokens.json')); } catch { /* already reported above */ }
 for (const [name, shape] of Object.entries(MOTION)) {
@@ -266,6 +268,17 @@ if (!bladeLiveDot) fail('blade/components.css has no vs-live-dot block (vs-live-
 if (reactLiveDot && bladeLiveDot && reactLiveDot !== bladeLiveDot) fail('the vs-live-dot block differs between react/src/styles.css and blade/components.css (copy one into the other)');
 for (const m of (reactLiveDot || '').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/var\((--vs-[a-z0-9-]+)[,)]/g)) if (!tokens.has(m[1]) && !m[1].startsWith('--vs-live-dot-')) fail(`the vs-live-dot block reads ${m[1]}, which tokens.css does not define`);
 if (reactLiveDot && !/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.vs-live-dot::after\s*\{\s*animation:\s*none;/.test(reactLiveDot)) fail('the vs-live-dot block must stop the ripple under prefers-reduced-motion');
+
+// Cascade CSS: one block in two files (React <Cascade> and blade/cascade.js), same rule as the Reveal block; reduced motion switches it off.
+const cascadeBlock = (src) => src.match(/\/\* vs-cascade:start[\s\S]*?\/\* vs-cascade:end \*\//)?.[0];
+const reactCascade = cascadeBlock(read('react/src/styles.css'));
+const bladeCascade = cascadeBlock(bladeCss);
+if (!reactCascade) fail('react/src/styles.css has no vs-cascade block (vs-cascade:start ... vs-cascade:end)');
+if (!bladeCascade) fail('blade/components.css has no vs-cascade block (vs-cascade:start ... vs-cascade:end)');
+if (reactCascade && bladeCascade && reactCascade !== bladeCascade) fail('the vs-cascade block differs between react/src/styles.css and blade/components.css (copy one into the other)');
+for (const m of (reactCascade || '').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/var\((--vs-[a-z0-9-]+)[,)]/g)) if (!tokens.has(m[1]) && m[1] !== '--vs-cascade-delay') fail(`the vs-cascade block reads ${m[1]}, which tokens.css does not define`);
+if (reactCascade && !/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[data-vs-cascade-state\] > \*\s*\{\s*animation:\s*none;/.test(reactCascade)) fail('the vs-cascade block must switch the animation off under prefers-reduced-motion');
+if (read('blade/cascade.js') !== read('docs/assets/cascade.js')) fail('docs/assets/cascade.js differs from blade/cascade.js (copy it)');
 
 // The Blade count-up script has a copy for the docs site; they must be the same file.
 if (read('blade/animated-number.js') !== read('docs/assets/animated-number.js')) fail('docs/assets/animated-number.js differs from blade/animated-number.js (copy it)');

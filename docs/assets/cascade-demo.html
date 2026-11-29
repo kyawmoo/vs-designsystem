@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cascade demo — VectorSticker Design System</title>
+<!-- Plain HTML + blade/cascade.js. A dashboard in four steps, in order: the Reveal curtain, then the page title, then the stat row,
+     then the widget grid (starting 200 ms before the stats end), then the chart. Used by the docs page (in an iframe) and for checks
+     in a real browser. -->
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/blade-components.css">
+<!-- In <head>, so the blocks are hidden as the page is parsed (a script at the end of <body> can come after the first paint). -->
+<script src="/assets/cascade.js"></script>
+<script>VsCascade.auto();</script>
+<style>
+  body { margin: 0; padding: var(--vs-spacing-md); font-family: var(--vs-font-family); color: var(--vs-color-text-body); background: var(--vs-color-background); }
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--vs-spacing-sm); margin-bottom: var(--vs-spacing-md); }
+  .demo-bar h1 { margin: 0; font-size: 20px; color: var(--vs-color-text-heading); }
+  .demo-replay { font: 600 13px var(--vs-font-family); padding: 8px 14px; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-sm); background: var(--vs-color-surface); color: var(--vs-color-text-heading); cursor: pointer; }
+  .demo-stats, .demo-grid { display: grid; gap: 12px; margin-bottom: 12px; }
+  .demo-stats { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .demo-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .demo-box { box-sizing: border-box; padding: 12px; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-sm); background: var(--vs-color-surface); font-size: 13px; color: var(--vs-color-text-heading); }
+  .demo-box small { display: block; margin-top: 4px; color: var(--vs-color-text-muted); font-size: 12px; }
+  .demo-stats .demo-box { min-height: 64px; }
+  .demo-grid .demo-box { min-height: 96px; }
+  .demo-wide { grid-column: span 2; }
+  .demo-chart { min-height: 140px; }
+</style>
+</head>
+<body>
+<div class="vs-reveal-curtain" aria-hidden="true"></div>
+
+<div data-vs-cascade data-vs-cascade-name="title" class="demo-bar">
+  <h1>Store overview</h1>
+</div>
+
+<div data-vs-cascade data-vs-cascade-name="stats" data-vs-cascade-after="title" class="demo-stats" id="stats"></div>
+<div data-vs-cascade data-vs-cascade-name="widgets" data-vs-cascade-after="stats" data-vs-cascade-offset="-200" class="demo-grid" id="widgets"></div>
+<div data-vs-cascade data-vs-cascade-name="chart" data-vs-cascade-after="widgets">
+  <div class="demo-box demo-chart">Sales chart<small>step 5: after the widgets</small></div>
+</div>
+<p><button class="demo-replay" id="demo-replay" type="button">Replay</button></p>
+
+<script>
+  (function () {
+    var stats = ['Sales', 'Orders', 'Visitors', 'Downloads'];
+    document.getElementById('stats').innerHTML = stats.map(function (s) { return '<div class="demo-box">' + s + '<small>step 3</small></div>'; }).join('');
+    var html = '';
+    for (var i = 1; i <= 14; i++) html += '<div class="demo-box' + (i % 6 === 3 ? ' demo-wide' : '') + '">Widget ' + i + '<small>step 4</small></div>';
+    document.getElementById('widgets').innerHTML = html;
+  })();
+</script>
+<script>
+  document.getElementById('demo-replay').addEventListener('click', function () {
+    var old = document.querySelector('.vs-reveal-curtain');
+    var curtain = old.cloneNode(false);
+    old.replaceWith(curtain); // a new curtain element plays the curtain again
+    VsCascade.playAll();
+  });
+</script>
+</body>
+</html>
