@@ -21,6 +21,14 @@ describe('dashboard theme (opt-in theme of the reports site)', () => {
   it('styles the DS components it changes (SummaryCard, TableWidget, WidgetLoader, card entrance)', () => {
     for (const s of ['.vs-summary-badge', '.vs-summary-card--accent', '.vs-table-card', '.vs-widget-loader-ring', '@keyframes vs-widget-enter', '.dashboard-widget']) expect(css).toContain(s);
   });
+  it('holds the page looks: supply, opportunity ring, glass card, ambient background and per-page DS paint', () => {
+    for (const t of ['--vs-dash-supply-track:', '--vs-dash-supply-header-text:', '--vs-dash-opp-demand-ring:', '--vs-dash-opp-lower-text:', '--vs-dash-glass-bg:', '--vs-dash-glass-border:']) {
+      expect(noComments).toContain(t);
+    }
+    for (const s of ['.vs-ambient-bg {', '.vs-ambient-bg::before', '.vs-m-trend {', '.vs-m-trend .vs-line-chart-legend', '.vs-m-fbar .vs-field', '.vs-fd-head .vs-tabs', '.vs-id-panel .vs-filter-bar', '.vs-modal-panel.sh-event-modal', '.vs-modal-overlay:has(.sh-event-modal)']) {
+      expect(css).toContain(s);
+    }
+  });
   it('is opt-in: the component entry does not import it, so other products are not changed', () => {
     expect(index).not.toMatch(/themes\/dashboard/);
   });

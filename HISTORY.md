@@ -6,6 +6,14 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - Dashboard theme: page looks of DS components (decision 1a)
+
+- Asked: Master KMO: a DS change must reach the reports site; 1a (no visual change).
+- Changed: `react/src/themes/dashboard.css`: moved as they were from the site's page CSS: the ambient background, the frosted phone trend card, Tabs border (feedback), FilterBar frame (items), phone TextInput field, line chart legend, Server Health event Modal; new tokens `--vs-dash-supply-*`, `--vs-dash-opp-*`, `--vs-dash-glass-*` (exact values). Test and docs page updated.
+- Checked: see the pull request.
+
+---
+
 ## 2026-11-29 - Dashboard theme: tokens for the site's last palette colours
 
 - Asked: Master KMO (1a: no visual change): the reports site still had 36 Tailwind palette classes (titles, message boxes, offline badge, install link, logo edge, loader track).
