@@ -6,6 +6,14 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - Dashboard theme: tokens for the site's last palette colours
+
+- Asked: Master KMO (1a: no visual change): the reports site still had 36 Tailwind palette classes (titles, message boxes, offline badge, install link, logo edge, loader track).
+- Changed: `react/src/themes/dashboard.css` `--vs-dash-*` tokens with the exact Tailwind v4 values (oklch), so the site can use tokens with nothing changing. Test updated.
+- Checked: see the pull request.
+
+---
+
 ## 2026-11-29 - Dashboard theme: the reports site's look moves into the DS (decisions 1a, 3a)
 
 - Asked: Master KMO: "search everything: a DS change must reach the reports site; then fix all"; 1a (the DS takes the site's current look, no visual change), 3a (brand colours as DS tokens).
