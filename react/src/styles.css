@@ -2793,3 +2793,84 @@
   outline: var(--vs-focus-ring-width) solid var(--vs-focus-ring-color);
   outline-offset: var(--vs-focus-ring-offset);
 }
+
+/* ---- ChoiceChips (moved as it was from the reports site's phone stand-in; 2026-11-29, decision 2a) ---- */
+.vs-choice-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vs-choice-chips::-webkit-scrollbar {
+  display: none;
+}
+.vs-choice-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--vs-radius-full);
+  background: var(--vs-color-surface);
+  border: 1px solid var(--vs-color-border);
+  font: 500 13px/1 var(--vs-font-family);
+  color: var(--vs-color-text-heading);
+  cursor: pointer;
+}
+.vs-choice-chip:focus-visible {
+  outline: var(--vs-focus-ring-width) solid var(--vs-focus-ring-color);
+  outline-offset: var(--vs-focus-ring-offset);
+}
+.vs-choice-chip--on {
+  background: var(--vs-color-brand-secondary);
+  border-color: var(--vs-color-brand-secondary);
+  color: var(--vs-color-surface);
+}
+
+/* ---- StatGrid (moved as it was from the reports site's phone stand-in; 2026-11-29, decision 2a) ---- */
+.vs-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.vs-stat-grid--one {
+  grid-template-columns: 1fr;
+}
+.vs-stat {
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--vs-color-surface);
+  border: 1px solid var(--vs-color-border);
+  border-radius: var(--vs-radius-xl);
+}
+.vs-stat-label {
+  margin: 0;
+  font: 400 12px/1.4 var(--vs-font-family);
+  color: var(--vs-color-text-body);
+}
+.vs-stat-value {
+  margin: 4px 0 0;
+  font: 600 22px/1.3 var(--vs-font-family);
+  letter-spacing: -0.02em;
+  color: var(--vs-color-text-heading);
+  overflow-wrap: anywhere;
+}
+.vs-stat-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--vs-radius-full);
+  font: 500 11px/1.4 var(--vs-font-family);
+}
+.vs-stat-chip--up {
+  background: var(--vs-color-success-bg);
+  color: var(--vs-color-brand-primary-text);
+}
+.vs-stat-chip--down {
+  background: var(--vs-color-danger-bg);
+  color: var(--vs-color-text-heading);
+}
+.vs-stat-chip--note {
+  background: var(--vs-color-disabled-bg);
+  color: var(--vs-color-text-body);
+}

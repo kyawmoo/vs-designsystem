@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Choice Chips — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+  .demo-cc { display: flex; gap: 8px; }
+  .demo-cc span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--vs-radius-full); background: var(--vs-color-surface); border: 1px solid var(--vs-color-border); font: 500 13px/1 var(--vs-font-family); color: var(--vs-color-text-heading); }
+  .demo-cc span.on { background: var(--vs-color-brand-secondary); border-color: var(--vs-color-brand-secondary); color: var(--vs-color-surface); }
+</style>
+</head>
+<body data-page="choice-chips">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Choice Chips</p>
+    <h1>Choice Chips</h1>
+    <p class="vs-docs-hero-lede">
+      A row of round buttons; the chosen one is dark. For phone filters where a full-width Segmented Control bar would be too wide. React only. Moved as it was from the reports site's approved phone stand-in (decision 2a, 2026-11-29). Implemented in <code>react/src/components/ChoiceChips.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <div class="vs-docs-preview"><div class="demo-cc"><span>7 days</span><span class="on">30 days</span><span>90 days</span></div></div>
+
+    <h2>Rules</h2>
+    <ul>
+      <li>One choice at a time. Each chip is a <code>button</code> with <code>aria-pressed</code>; the row is a <code>group</code> named by <code>label</code>.</li>
+      <li>At least 44px high (touch target). Chosen: <code>--vs-color-brand-secondary</code> with surface text; others: surface, <code>--vs-color-border</code>, heading text. Focus ring <code>--vs-focus-ring-color</code>.</li>
+      <li>A row wider than the screen scrolls sideways (no scrollbar shown).</li>
+    </ul>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { ChoiceChips } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;ChoiceChips</span> <span class="attr">label</span>=<span class="str">"Period"</span> <span class="attr">chips</span>=<span class="str">{[{ id: '7', label: '7 days' }, { id: '30', label: '30 days' }]}</span> <span class="attr">activeId</span>=<span class="str">{days}</span> <span class="attr">onChange</span>=<span class="str">{setDays}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>chips</code></td><td><code>{ id, label }[]</code> (required)</td><td></td></tr>
+        <tr><td><code>activeId</code></td><td>id of the chosen chip (required)</td><td></td></tr>
+        <tr><td><code>onChange</code></td><td><code>(id) =&gt; void</code> (required)</td><td></td></tr>
+        <tr><td><code>label</code></td><td>group name for screen readers (required)</td><td></td></tr>
+        <tr><td><code>className</code></td><td>extra class on the row</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

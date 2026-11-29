@@ -6,6 +6,14 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - ChoiceChips and StatGrid (decision 2a)
+
+- Asked: Master KMO (2a): move the reports site's phone stand-ins PhoneChips and PhoneStatGrid into the DS as they are.
+- Changed: new `react/src/components/ChoiceChips.tsx` (round choice buttons, `aria-pressed`, sideways scroll) and `StatGrid.tsx` (label, big number, optional up/down/note pill; 1 or 2 per row); their CSS in `styles.css` with the stand-ins' exact values; tests; docs pages + menu.
+- Checked: see the pull request.
+
+---
+
 ## 2026-11-29 - Dashboard theme: page looks of DS components (decision 1a)
 
 - Asked: Master KMO: a DS change must reach the reports site; 1a (no visual change).

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stat Grid — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+  .demo-sg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 390px; }
+  .demo-sg div { padding: 14px 16px; background: var(--vs-color-surface); border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-xl); font-family: var(--vs-font-family); }
+  .demo-sg p { margin: 0; font-size: 12px; color: var(--vs-color-text-body); }
+  .demo-sg b { display: block; margin: 4px 0; font-size: 22px; font-weight: 600; color: var(--vs-color-text-heading); }
+  .demo-sg i { font-style: normal; display: inline-block; padding: 3px 8px; border-radius: var(--vs-radius-full); font-size: 11px; font-weight: 500; }
+  .demo-sg i.up { background: var(--vs-color-success-bg); color: var(--vs-color-brand-primary-text); }
+  .demo-sg i.down { background: var(--vs-color-danger-bg); color: var(--vs-color-text-heading); }
+</style>
+</head>
+<body data-page="stat-grid">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Stat Grid</p>
+    <h1>Stat Grid</h1>
+    <p class="vs-docs-hero-lede">
+      Small stat cards in a grid: a label, a big number and an optional one-line pill. React only. Moved as it was from the reports site's approved phone stand-in (decision 2a, 2026-11-29). Implemented in <code>react/src/components/StatGrid.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <div class="vs-docs-preview"><div class="demo-sg"><div><p>Views</p><b>12,480</b><i class="up">+8% vs previous 7d</i></div><div><p>Downloads</p><b>1,302</b><i class="down">−3% vs previous 7d</i></div><div><p>Unique Downloaders</p><b>904</b></div><div><p>Conversion Rate</p><b>10.4%</b></div></div></div>
+
+    <h2>Rules</h2>
+    <ul>
+      <li>2 cards per row (<code>columns={1}</code>: one). Card: surface, <code>--vs-color-border</code>, <code>--vs-radius-xl</code>.</li>
+      <li>Pill tones: <code>up</code> = <code>--vs-color-success-bg</code>, <code>down</code> = <code>--vs-color-danger-bg</code>, <code>note</code> (default) = <code>--vs-color-disabled-bg</code>. Leave the pill out when there is nothing true to say.</li>
+      <li>A long number wraps inside its card; it never widens the grid.</li>
+    </ul>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { StatGrid } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;StatGrid</span> <span class="attr">stats</span>=<span class="str">{[{ label: 'Views', value: '12,480', chip: '+8% vs previous 7d', chipTone: 'up' }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>stats</code></td><td><code>{ label, value, chip?, chipTone? }[]</code> (required); tone <code>up | down | note</code></td><td></td></tr>
+        <tr><td><code>columns</code></td><td><code>1 | 2</code></td><td><code>2</code></td></tr>
+        <tr><td><code>className</code></td><td>extra class on the grid</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>
