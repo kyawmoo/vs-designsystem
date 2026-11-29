@@ -280,6 +280,11 @@
   --vs-motion-text-stagger: 35ms;
   --vs-motion-rewind-duration: 360ms;
   --vs-motion-rewind-step: 30ms;
+  --vs-motion-cascade-duration: 420ms;
+  --vs-motion-cascade-first-gap: 180ms;
+  --vs-motion-cascade-ratio: 0.85;
+  --vs-motion-cascade-min-gap: 30ms;
+  --vs-motion-cascade-max-total: 1500ms;
 
   /* ---- Spacing ---- */
   --vs-spacing-xs: 4px;

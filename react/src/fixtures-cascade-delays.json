@@ -1,0 +1,159 @@
+[
+  {
+    "name": "default 14 blocks",
+    "count": 14,
+    "timing": {},
+    "expected": [
+      0,
+      180,
+      333,
+      463,
+      574,
+      668,
+      747,
+      815,
+      873,
+      922,
+      964,
+      999,
+      1029,
+      1059
+    ]
+  },
+  {
+    "name": "one block",
+    "count": 1,
+    "timing": {},
+    "expected": [
+      0
+    ]
+  },
+  {
+    "name": "none",
+    "count": 0,
+    "timing": {},
+    "expected": []
+  },
+  {
+    "name": "negative count",
+    "count": -3,
+    "timing": {},
+    "expected": []
+  },
+  {
+    "name": "fraction count",
+    "count": 2.7,
+    "timing": {},
+    "expected": [
+      0,
+      180
+    ]
+  },
+  {
+    "name": "long list hits the cap",
+    "count": 40,
+    "timing": {},
+    "expected": [
+      0,
+      180,
+      333,
+      463,
+      574,
+      668,
+      747,
+      815,
+      873,
+      922,
+      964,
+      999,
+      1029,
+      1059,
+      1089,
+      1119,
+      1149,
+      1179,
+      1209,
+      1239,
+      1269,
+      1299,
+      1329,
+      1359,
+      1389,
+      1419,
+      1449,
+      1479,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+    ]
+  },
+  {
+    "name": "ratio 1 keeps the gap",
+    "count": 5,
+    "timing": {
+      "ratio": 1,
+      "firstGap": 100
+    },
+    "expected": [
+      0,
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  {
+    "name": "out-of-range values fall back",
+    "count": 4,
+    "timing": {
+      "ratio": 2,
+      "firstGap": -5,
+      "minGap": null,
+      "maxTotal": -1
+    },
+    "expected": [
+      0,
+      180,
+      333,
+      463
+    ]
+  },
+  {
+    "name": "min gap larger than first gap",
+    "count": 4,
+    "timing": {
+      "firstGap": 20,
+      "minGap": 50
+    },
+    "expected": [
+      0,
+      50,
+      100,
+      150
+    ]
+  },
+  {
+    "name": "small cap",
+    "count": 6,
+    "timing": {
+      "maxTotal": 400
+    },
+    "expected": [
+      0,
+      180,
+      333,
+      400,
+      400,
+      400
+    ]
+  }
+]
