@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+
+// Read with node:fs (vitest gives a CSS file as an empty string); the module name is a variable so tsc does not look it up.
+const fsName = 'node:fs';
+const fs: { readFileSync: (p: string, e: string) => string } = await import(/* @vite-ignore */ fsName);
+const cwd: string = (globalThis as unknown as { process: { cwd: () => string } }).process.cwd();
+const css = fs.readFileSync(`${cwd}/src/themes/dashboard.css`, 'utf8');
+const index = fs.readFileSync(`${cwd}/src/index.ts`, 'utf8');
+const noComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+const rulesOnly = noComments.replace(/:root\s*\{[^}]*\}/g, '');
+
+describe('dashboard theme (opt-in theme of the reports site)', () => {
+  it('holds the site tokens: roles, alerts, KPI, layout, brand and login art', () => {
+    for (const t of ['--vs-ui-link:', '--vs-ui-active:', '--vs-alert-danger:', '--vs-alert-warning-fill:', '--vs-kpi-value:', '--vs-sidebar-width:', '--vs-brand-facebook:', '--vs-social-chart-youtube:', '--vs-login-art-bar:', '--vs-meter-fill-danger:', '--vs-segment-active-bg:']) {
+      expect(noComments).toContain(t);
+    }
+  });
+  it('rules use tokens only: no raw colour outside the :root blocks', () => {
+    expect(rulesOnly).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/);
+  });
+  it('styles the DS components it changes (SummaryCard, TableWidget, WidgetLoader, card entrance)', () => {
+    for (const s of ['.vs-summary-badge', '.vs-summary-card--accent', '.vs-table-card', '.vs-widget-loader-ring', '@keyframes vs-widget-enter', '.dashboard-widget']) expect(css).toContain(s);
+  });
+  it('is opt-in: the component entry does not import it, so other products are not changed', () => {
+    expect(index).not.toMatch(/themes\/dashboard/);
+  });
+});

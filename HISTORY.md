@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - Dashboard theme: the reports site's look moves into the DS (decisions 1a, 3a)
+
+- Asked: Master KMO: "search everything: a DS change must reach the reports site; then fix all"; 1a (the DS takes the site's current look, no visual change), 3a (brand colours as DS tokens).
+- Changed: new opt-in `react/src/themes/dashboard.css` (not imported by `index.ts`): moved as it was from the site's `src/index.css` and `mobile.css`: its `:root` tokens (`--vs-ui-*`, `--vs-kpi-*`, ambient, layout, text/border greys, segmented, meter fills), the `--vs-alert-*` status colours, the SummaryCard / TableWidget / WidgetLoader looks, flat boxes, the card entrance motion and the phone corners of the site's `.dashboard-widget` boxes; rule hex moved into `--vs-dash-*` tokens; new `--vs-brand-*`, `--vs-social-chart-*`, `--vs-login-art-*` tokens. Test `react/src/themes/dashboard.test.ts` (no raw colour in rules, opt-in). Docs page `foundations/dashboard-theme.html` + menu.
+- Checked: see the pull request.
+- Not verified: the site with this file (next: the reports pull request that imports it, with a before/after computed-style check).
+
+---
+
 ## 2026-11-28 - TimeSeriesLineChart (issue 13; decision 2a)
 
 - Asked: Master KMO (2a): move the reports site's Server Health chart into the DS as it is.

@@ -13,6 +13,7 @@
         { id: 'spacing-radius', label: 'Spacing & Radius', href: '/foundations/spacing-radius.html', icon: 'panels-top-left' },
         { id: 'shadow', label: 'Shadow', href: '/foundations/shadow.html', icon: 'layers' },
         { id: 'iconography', label: 'Iconography', href: '/foundations/iconography.html', icon: 'shapes' },
+        { id: 'dashboard-theme', label: 'Dashboard Theme', href: '/foundations/dashboard-theme.html', icon: 'palette' },
       ],
     },
     {
