@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Theme — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+</head>
+<body data-page="dashboard-theme">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Foundations <strong>//</strong> Dashboard Theme</p>
+    <h1>Dashboard Theme</h1>
+    <p class="vs-docs-hero-lede">
+      The look of the reports dashboard (reports.vectorsticker.com), owned by the design system so a change here reaches the site with the next design-system pin (Master KMO, 28-29 Nov 2026). File: <code>react/src/themes/dashboard.css</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Rules</h2>
+    <ul>
+      <li><strong>Opt-in.</strong> The dashboard imports the file after the components: <code>import '@vectorsticker/design-system/react/src/themes/dashboard.css'</code>. It is not part of the component entry, so other products do not change.</li>
+      <li><strong>Tokens.</strong> Role colours <code>--vs-ui-*</code> (selected = dark, action = lime, link = violet, tint = lavender), status colours <code>--vs-alert-*</code> (Normal, Warning, Danger, with backgrounds, borders, fills and deep tones), KPI card colours <code>--vs-kpi-*</code>, the ambient background, layout sizes (<code>--vs-sidebar-width</code>, …), social brand colours <code>--vs-brand-*</code> / <code>--vs-social-chart-*</code>, the login illustration <code>--vs-login-art-*</code>, and the meter and segmented control colours.</li>
+      <li><strong>Component looks.</strong> SummaryCard (badge, label and tone colours, metric padding), TableWidget (link colour, row numbers, right-aligned titles), WidgetLoader (spinner colours), flat boxes (no shadow), the card entrance motion (staggered, none with reduced motion) and the 20px phone corners of the dashboard's own boxes.</li>
+      <li><strong>Raw colours</strong> live only in the <code>:root</code> blocks (as in <code>tokens.css</code>); every rule uses a token. A test checks it.</li>
+    </ul>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

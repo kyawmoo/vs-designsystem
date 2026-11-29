@@ -1,0 +1,385 @@
+/*
+ * VectorSticker dashboard theme (reports.vectorsticker.com), 28-29 Nov 2026, Master KMO decision 1a/3a: the design
+ * system owns the dashboard's look so a change here reaches the site with the next design-system pin.
+ * Opt-in: the dashboard imports this file after the components (it is not part of react/src/index.ts, so other
+ * products are not affected). Moved as it was from the site's own src/index.css and mobile.css (no visual change):
+ * its role tokens (--vs-ui-*), alert colours (--vs-alert-*), KPI and ambient colours, layout sizes, brand colours,
+ * and its looks for SummaryCard, TableWidget, WidgetLoader, the card entrance motion and the phone card corners.
+ * Raw colours live only in the :root blocks (as in tokens.css); rules use tokens.
+ */
+
+:root {
+  --vs-font-sans: "Poppins", sans-serif;
+  --vs-font-size-body: 1rem;
+  /* Colour roles (Master KMO, 2026-11-23, K1a-K5a: the old teal #005c55 and the green brand are not used any more; the
+     vectorsticker.com design colours instead). Design-system tokens only. Status greens (Normal, positive change, success)
+     stay green on purpose (K4a). */
+  --vs-ui-active: var(--vs-color-brand-secondary); /* selected tab, toggle, side menu item: dark with white text (K2a) */
+  --vs-ui-on-active: var(--vs-color-surface);
+  /* Segmented control theme (design-system tokens, kyawmoo/vs-designsystem#158): selected option dark with white text
+     (K2a), unselected text 4.8:1, 14px. Replaces this file's own copy of the segmented control CSS. */
+  --vs-segment-active-bg: var(--vs-ui-active);
+  --vs-segment-active-text: var(--vs-ui-on-active);
+  --vs-segment-text: var(--vs-color-text-secondary);
+  --vs-segment-font-size: 0.875rem;
+  --vs-ui-action: var(--vs-color-brand-accent); /* primary action button: lime with dark text (K2a) */
+  --vs-ui-on-action: var(--vs-color-brand-secondary);
+  --vs-ui-action-hover: color-mix(in srgb, var(--vs-color-brand-accent) 88%, black);
+  --vs-ui-link: var(--vs-color-badge-free); /* links and accent text on white: violet, 5.8:1 (K3b) */
+  --vs-ui-focus: var(--vs-color-brand-secondary);
+  --vs-ui-tint: var(--vs-color-lavender-surface); /* light highlight surfaces and tags (was mint) */
+  --vs-ui-tint-strong: var(--vs-color-lavender-surface-strong);
+  --vs-ui-emphasis: var(--vs-color-text-heading); /* emphasised numbers (was teal text) */
+  --vs-chart-main: var(--vs-color-badge-free); /* the main chart series: violet (K5a) */
+  /* Downloads series in the Visitor Trend chart (not a DS token yet — same coral as before). */
+  --vs-chart-downloads: #ee846a;
+  /* Visitor Trend KPI cards: colours taken from the approved HTML mockup (not DS tokens). */
+  --vs-kpi-mint-bg: var(--vs-ui-tint);
+  --vs-kpi-mint-border: var(--vs-ui-tint-strong);
+  --vs-kpi-peach-bg: #fdf8f4;
+  --vs-kpi-peach-border: #fbdcd0;
+  --vs-kpi-plain-border: #e5e7eb;
+  --vs-kpi-eye: var(--vs-ui-link);
+  --vs-kpi-download: #bc674d;
+  --vs-kpi-clock: #4b5563;
+  --vs-kpi-badge-bg: #1f2937;
+  --vs-kpi-badge-text: #ffffff;
+  --vs-kpi-badge-outline-text: #4b5563;
+  --vs-kpi-text: #1f2937;
+  --vs-kpi-value: #111827;
+  --vs-kpi-up: #10b981;
+  --vs-kpi-down: #b91c1c;
+  --vs-kpi-none: #6b7280;
+  --vs-color-canvas: #f8f9fa;
+  /* Dashboard ambient background (Master KMO, 2026-11-02; brighter, 2026-11-03): a white base and four soft corner glows. */
+  --vs-ambient-base: #ffffff;
+  --vs-ambient-top-left: rgba(255, 218, 210, 0.75); /* light warm pink / peach */
+  --vs-ambient-top-right: rgba(200, 231, 255, 0.85); /* light sky blue */
+  --vs-ambient-bottom-left: rgba(255, 211, 222, 0.75); /* pale blush pink */
+  --vs-ambient-bottom-right: rgba(211, 205, 255, 0.78); /* soft lavender / light periwinkle */
+  --vs-color-border-light: #eaecf0;
+  --vs-color-border-subtle: #f3f4f6;
+  --vs-color-text: #1f2937;
+  --vs-color-text-strong: #111827;
+  --vs-color-text-secondary: #6b7280;
+  --vs-shadow-xs: none;
+  --vs-sidebar-width: 16rem;
+  --vs-desktop-content-max-width: 80rem;
+  --vs-page-mobile-padding: 5px;
+  --vs-mobile-bottom-nav-height: 72px;
+  --vs-mobile-footer-bg: #222222;
+  --vs-mobile-footer-text: #ffffff;
+  --vs-mobile-footer-active: var(--vs-color-brand-accent);
+  /* Rule colours of the dashboard theme (moved from the reports site, 2026-11-29). */
+  --vs-dash-summary-badge-bg: #f3f4f6;
+  --vs-dash-yellow-bg: #fefce8;
+  --vs-dash-yellow-border: #facc15;
+  --vs-dash-yellow-badge-bg: #fef08a;
+  --vs-dash-yellow-text: #854d0e;
+  --vs-dash-loader-text: #9ca3af;
+  --vs-dash-loader-track: #e5e7eb;
+  /* Third-party brand colours (social platforms; decision 3a, 2026-11-29): tiles and chart series of the Social Media page. */
+  --vs-brand-pinterest: #E60023;
+  --vs-brand-instagram: #E1306C;
+  --vs-brand-reddit: #FF4500;
+  --vs-brand-youtube: #FF0000;
+  --vs-brand-facebook: #1877F2;
+  --vs-social-chart-instagram: #e1306c;
+  --vs-social-chart-facebook: #1877f2;
+  --vs-social-chart-youtube: #e53935;
+  --vs-social-chart-reddit: #ff5722;
+  --vs-social-chart-twitter: #1da1f2;
+  /* Login illustration (LoginHero). */
+  --vs-login-art-line: #E6E6EA;
+  --vs-login-art-deep: #1B2A6B;
+  --vs-login-art-mid: #3B4F94;
+  --vs-login-art-soft: #D5D9F7;
+  --vs-login-art-bar-light: #CDD3F5;
+  --vs-login-art-bar: #5C6FB5;
+  --vs-login-art-bar-dark: #455AA0;
+}
+
+/* Widgets */
+.vs-widget, .dashboard-widget {
+  background: var(--vs-color-surface);
+  border: 1px solid var(--vs-color-border);
+  border-radius: var(--vs-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--vs-shadow-xs);
+}
+
+/* Widget entrance (Master KMO, 2026-11-03): the whole block (not only its number) fades in and rises a little when it
+   appears; blocks that sit side by side or stack in a list come one after another (100 ms apart, up to the 8th, so
+   a long page never waits). Only the outermost block moves: a card inside a card is left alone. `backwards` fill =
+   no transform is left on the card afterwards. Runs when the block is first drawn, not on every data refresh. */
+@keyframes vs-widget-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.vs-card,
+.vs-summary-card,
+.vs-table-card:not(.vs-table-card--bare),
+.dashboard-widget {
+  animation: vs-widget-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget) :is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget) {
+  animation: none;
+}
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(2),
+:nth-child(2) > .vs-summary-card { animation-delay: 100ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(3),
+:nth-child(3) > .vs-summary-card { animation-delay: 200ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(4),
+:nth-child(4) > .vs-summary-card { animation-delay: 300ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(5),
+:nth-child(5) > .vs-summary-card { animation-delay: 400ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(6),
+:nth-child(6) > .vs-summary-card { animation-delay: 500ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(7),
+:nth-child(7) > .vs-summary-card { animation-delay: 600ms; }
+:is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(n + 8),
+:nth-child(n + 8) > .vs-summary-card { animation-delay: 700ms; }
+@media (prefers-reduced-motion: reduce) {
+  .vs-card,
+  .vs-summary-card,
+  .vs-table-card,
+  .dashboard-widget {
+    animation: none;
+  }
+}
+
+/* Card titles: 16px / 600, the size dashboard-design-system.css has and the "16px widget title" comment in
+   OpportunitiesView expects (Master KMO chose this 2026-10-31). It was 18px / 700 since the 2026-10-01 copy of this block. */
+.dashboard-widget-title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.vs-summary-value {
+  margin-top: 0.75rem;
+  color: var(--vs-color-text-strong);
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Summary Card (DS SummaryCard). The design system's own CSS (react/src/styles.css) is loaded before this file and
+   holds the layout, sizes and tones. Only the colours this site deliberately does differently stay here: a rule with
+   the same selector here wins over the DS one, so restating DS values here used to hide the DS metric and dark tones
+   (white dark card, 8px corners, stretched cards; Master KMO, 2026-11-24). Do not copy DS rules back in. */
+
+/* Default text colours: the darker secondary grey (4.8:1 on white) instead of the DS muted grey (2.8:1). They come
+   first so the tone rules below (same selector weight, later in the file) still win. */
+.vs-summary-badge {
+  background: var(--vs-dash-summary-badge-bg);
+  color: var(--vs-color-text-secondary);
+  border: 1px solid var(--vs-color-border-subtle);
+}
+.vs-summary-label,
+.vs-summary-desc {
+  color: var(--vs-color-text-secondary);
+}
+.vs-summary-figure-value {
+  color: var(--vs-color-text-strong);
+}
+
+/* Metric cards (variant="metric"): the design's 18 / 18 / 20 px padding (DS: 20 px all round). */
+.vs-summary-card--metric {
+  padding: 18px 18px 20px;
+}
+
+/* The local label and description colours below would win over the DS dark tone, so the dark tone restates its own
+   (white label; muted description, 5.8:1 on the dark card; the secondary grey was 3.3:1). */
+.vs-summary-card--dark .vs-summary-label {
+  color: var(--vs-color-surface);
+}
+.vs-summary-card--dark .vs-summary-desc {
+  color: var(--vs-color-text-muted);
+}
+.vs-summary-badge.vs-summary-badge--dark {
+  background: var(--vs-color-brand-accent);
+  color: var(--vs-color-brand-secondary);
+  border-color: var(--vs-color-brand-accent);
+}
+
+/* Accent tone: the site's lavender tint and violet text (colour layer K1a/K3b, 2026-11-23) instead of the DS green. */
+.vs-summary-card--accent {
+  background: var(--vs-ui-tint);
+  border-color: var(--vs-ui-tint-strong);
+}
+.vs-summary-badge--accent {
+  background: var(--vs-ui-tint-strong);
+  color: var(--vs-ui-link);
+  border-color: var(--vs-ui-tint-strong);
+}
+.vs-summary-label--accent,
+.vs-summary-desc--accent {
+  color: var(--vs-ui-link);
+}
+.vs-summary-figure-unit--accent {
+  color: var(--vs-ui-link);
+}
+
+/* Yellow / warning tone: unchanged from before (not yet moved to DS tokens). */
+.vs-summary-card--yellow,
+.vs-summary-card--warning {
+  background: var(--vs-dash-yellow-bg);
+  border-color: var(--vs-dash-yellow-border);
+}
+.vs-summary-badge--yellow,
+.vs-summary-badge--warning {
+  background: var(--vs-dash-yellow-badge-bg);
+  color: var(--vs-dash-yellow-text);
+  border-color: var(--vs-dash-yellow-border);
+}
+.vs-summary-label--yellow,
+.vs-summary-label--warning,
+.vs-summary-desc--yellow,
+.vs-summary-desc--warning {
+  color: var(--vs-dash-yellow-text);
+}
+
+/* Table Widget */
+.vs-table-card {
+  background: var(--vs-color-surface);
+  border: 1px solid var(--vs-color-border);
+  border-radius: var(--vs-radius-sm);
+  box-shadow: var(--vs-shadow-xs);
+  overflow: hidden;
+}
+
+.vs-table-card--bare {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.vs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vs-table-link {
+  color: var(--vs-ui-link);
+  font-weight: 500;
+}
+
+.vs-table-link:hover {
+  text-decoration: underline;
+}
+
+/* Spinner Loader */
+.vs-widget-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1rem;
+  color: var(--vs-dash-loader-text);
+  font-size: 0.8125rem;
+}
+
+.vs-widget-loader-svg {
+  width: 32px;
+  height: 32px;
+}
+
+.vs-widget-loader-track {
+  fill: none;
+  stroke: var(--vs-dash-loader-track);
+  stroke-width: 4;
+}
+
+.vs-widget-loader-ring {
+  fill: none;
+  stroke: var(--vs-ui-active);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 70 43;
+  transform-origin: 24px 24px;
+  animation: vs-widget-loader-spin 0.9s linear infinite;
+}
+
+@keyframes vs-widget-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* All widgets must not have shadow */
+.dashboard-widget,
+.dashboard-widget *,
+.vs-summary-card,
+.vs-summary-card *,
+.vs-widget,
+.vs-widget *,
+.vs-table-card,
+.vs-table-card * {box-shadow: none !important;
+}
+
+/* ── Alert / status colours (Server Health) ─────────────────────────────
+   Deliberately NOT the design-system brand colours: Master KMO will define
+   separate DS alert tokens. When they exist, point these variables at them
+   here — every Server Health badge, banner, bar and marker reads only these. */
+:root {
+  --vs-alert-normal: #047857;
+  --vs-alert-normal-bg: #ecfdf5;
+  --vs-alert-normal-border: #a7f3d0;
+  --vs-alert-warning: #c2410c;
+  --vs-alert-warning-bg: #fff7ed;
+  --vs-alert-warning-border: #fdba74;
+  --vs-alert-warning-fill: rgba(194, 65, 12, 0.16);
+  --vs-alert-danger: #b91c1c;
+  --vs-alert-danger-bg: #fef2f2;
+  --vs-alert-danger-border: #fca5a5;
+  --vs-alert-danger-fill: rgba(185, 28, 28, 0.16);
+  /* Deep fills for the "Investigate first" card (Server Health design, 2026-11-27); white text on them. */
+  --vs-alert-danger-strong: #5c0606;
+  --vs-alert-warning-strong: #7c2d12;
+}
+
+/* The design-system Meter reads --vs-meter-fill-*: on this site the Server Health bars keep the --vs-alert-* colours
+   (kyawmoo/vs-designsystem tokens.css allows a product to override them). The phone gauges (canvas colours, G6b)
+   keep their own three, set on the grid. */
+:root {
+  --vs-meter-fill-success: var(--vs-alert-normal);
+  --vs-meter-fill-warning: var(--vs-alert-warning);
+  --vs-meter-fill-danger: var(--vs-alert-danger);
+}
+
+/* Table Rule (Master KMO, 2026-10-02): a column title is aligned like its cells.
+   The DS TableWidget puts `text-right` on every data-column <th> and <td>, but the older
+   `.vs-table thead th { text-align: left }` in dashboard-design-system.css is unlayered, so it
+   beats Tailwind's layered `text-right` and forced the titles left. This rule is also unlayered
+   and more specific, so it only wins for the <th> that carry `text-right` (data columns). */
+.vs-table thead th.text-right { text-align: right; }
+
+/* Row numbers: the older `.vs-table td:first-child` rule uses --vs-color-text-muted (#8e9cba), which is
+   only 2.8:1 on white (the DS styles.css says so too). The secondary text colour is 4.8:1. */
+.vs-table td:first-child { color: var(--vs-color-text-secondary); }
+
+/* ---- Phone look layer (Master KMO, 2026-11-07, Q1a; design-system spike kyawmoo/vs-designsystem#67 decided (b) on
+   2026-11-28). The design system now draws the phone corners of Card, SummaryCard and TableWidget itself
+   (kyawmoo/vs-designsystem#156: 20px, 12px inside a card), so they are no longer set here. Still set here, below `lg`:
+   - `.dashboard-widget`: this site's own boxes (not design-system components): 20px, 12px inside another box;
+   - the card border colour (Card sets its border inline, so `!important`).
+   The segmented pill comes from the design system too (#156); src/index.css only sets its tokens (#158). ---- */
+@media (max-width: 1023.98px) {
+  .dashboard-widget {
+    border-radius: var(--vs-radius-xl) !important;
+  }
+  .vs-card {
+    border-color: var(--vs-color-border) !important;
+  }
+  /* A box inside a box keeps the smaller radius (pairs with this site's own box; the design system covers its own pairs) */
+  :is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget) .dashboard-widget,
+  .dashboard-widget :is(.vs-card, .vs-summary-card, .vs-table-card:not(.vs-table-card--bare)) {
+    border-radius: var(--vs-radius-lg) !important;
+  }
+}
