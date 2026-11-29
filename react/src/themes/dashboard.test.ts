@@ -11,7 +11,7 @@ const rulesOnly = noComments.replace(/:root\s*\{[^}]*\}/g, '');
 
 describe('dashboard theme (opt-in theme of the reports site)', () => {
   it('holds the site tokens: roles, alerts, KPI, layout, brand and login art', () => {
-    for (const t of ['--vs-ui-link:', '--vs-ui-active:', '--vs-alert-danger:', '--vs-alert-warning-fill:', '--vs-kpi-value:', '--vs-sidebar-width:', '--vs-brand-facebook:', '--vs-social-chart-youtube:', '--vs-login-art-bar:', '--vs-meter-fill-danger:', '--vs-segment-active-bg:']) {
+    for (const t of ['--vs-ui-link:', '--vs-ui-active:', '--vs-alert-danger:', '--vs-alert-warning-fill:', '--vs-kpi-value:', '--vs-sidebar-width:', '--vs-brand-facebook:', '--vs-social-chart-youtube:', '--vs-login-art-bar:', '--vs-dash-title:', '--vs-dash-error-bg:', '--vs-dash-offline-bg:', '--vs-meter-fill-danger:', '--vs-segment-active-bg:']) {
       expect(noComments).toContain(t);
     }
   });

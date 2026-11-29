@@ -78,6 +78,27 @@
   --vs-dash-yellow-text: #854d0e;
   --vs-dash-loader-text: #9ca3af;
   --vs-dash-loader-track: #e5e7eb;
+  /* Small UI colours that were Tailwind palette classes in the site (exact Tailwind v4 values, so nothing changes; 29 Nov 2026). */
+  --vs-dash-title: oklch(21% 0.034 264.665);
+  --vs-dash-subtitle: oklch(55.1% 0.027 264.364);
+  --vs-dash-text-soft: oklch(37.3% 0.034 259.733);
+  --vs-dash-icon-faint: oklch(70.7% 0.022 261.325);
+  --vs-dash-surface-soft: oklch(98.5% 0.002 247.839);
+  --vs-dash-line-soft: oklch(96.7% 0.003 264.542);
+  --vs-dash-error-bg: oklch(96.9% 0.015 12.422);
+  --vs-dash-error-border: oklch(89.2% 0.058 10.001);
+  --vs-dash-error-text: oklch(45.5% 0.188 13.697);
+  --vs-dash-error-icon: oklch(58.6% 0.253 17.585);
+  --vs-dash-success-bg: oklch(97.9% 0.021 166.113);
+  --vs-dash-success-border: oklch(90.5% 0.093 164.15);
+  --vs-dash-success-title: oklch(37.8% 0.077 168.94);
+  --vs-dash-success-text: oklch(50.8% 0.118 165.612);
+  --vs-dash-success-icon: oklch(59.6% 0.145 163.225);
+  --vs-dash-offline-bg: oklch(66.6% 0.179 58.318);
+  --vs-dash-offline-icon: oklch(92.4% 0.12 95.746);
+  --vs-dash-install-link: oklch(54.6% 0.245 262.881);
+  --vs-dash-logo-edge: rgb(0 0 0 / 5%);
+  --vs-dash-loader-track-dark: rgb(0 0 0 / 80%);
   /* Third-party brand colours (social platforms; decision 3a, 2026-11-29): tiles and chart series of the Social Media page. */
   --vs-brand-pinterest: #E60023;
   --vs-brand-instagram: #E1306C;
