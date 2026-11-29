@@ -77,6 +77,8 @@
             { id: 'mobile-page-header', label: 'Mobile Page Header', href: '/components/mobile-page-header.html', icon: 'panel-top' },
             { id: 'mobile-tab-bar', label: 'Mobile Tab Bar', href: '/components/mobile-tab-bar.html', icon: 'panel-top' },
             { id: 'list-row', label: 'List Row', href: '/components/list-row.html', icon: 'chevrons-right' },
+            { id: 'choice-chips', label: 'Choice Chips', href: '/components/choice-chips.html', icon: 'chevrons-right' },
+            { id: 'stat-grid', label: 'Stat Grid', href: '/components/stat-grid.html', icon: 'chevrons-right' },
             { id: 'disclosure', label: 'Disclosure', href: '/components/disclosure.html', icon: 'square-chevron-down' },
           ],
         },
