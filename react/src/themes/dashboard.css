@@ -118,6 +118,21 @@
   --vs-login-art-bar-light: #CDD3F5;
   --vs-login-art-bar: #5C6FB5;
   --vs-login-art-bar-dark: #455AA0;
+  /* Supply coverage bars and table (Opportunities page). */
+  --vs-dash-supply-track: #eef2f7;
+  --vs-dash-supply-low: #f59e0b;
+  --vs-dash-supply-high: #2563eb;
+  --vs-dash-supply-low-text: #b45309;
+  --vs-dash-supply-header-bg: #fafafa;
+  --vs-dash-supply-header-text: #475569;
+  /* Opportunity score ring: #2 Demand-led and the rest Lower Potential (#1 uses --vs-chart-main). */
+  --vs-dash-opp-demand-ring: oklch(66.6% 0.179 58.318);
+  --vs-dash-opp-demand-text: oklch(55.5% 0.163 48.998);
+  --vs-dash-opp-lower-ring: oklch(86.9% 0.022 252.894);
+  --vs-dash-opp-lower-text: oklch(44.6% 0.043 257.281);
+  /* Frosted-glass phone trend card. */
+  --vs-dash-glass-bg: rgba(255, 255, 255, 0.55);
+  --vs-dash-glass-border: rgba(255, 255, 255, 0.75);
 }
 
 /* Widgets */
@@ -403,4 +418,90 @@
   .dashboard-widget :is(.vs-card, .vs-summary-card, .vs-table-card:not(.vs-table-card--bare)) {
     border-radius: var(--vs-radius-lg) !important;
   }
+}
+
+/* ---- Page looks of design-system components (moved as they were from the reports site, 2026-11-29, decision 1a):
+   the ambient page background, the frosted phone trend card, and per-page paint of Tabs, FilterBar, TextInput,
+   LineChart legend and Modal. ---- */
+.vs-fd-head .vs-tabs { border-bottom: 0; }
+
+.vs-id-panel .vs-filter-bar { border: 0; padding: 0; margin-bottom: 18px; background: transparent; box-shadow: none; }
+
+@media (max-width: 1023.98px) {
+  .vs-m-trend .vs-line-chart-legend {
+    justify-content: flex-start;
+    color: var(--vs-color-text-body);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .vs-m-trend {
+    padding: 16px !important;
+    gap: 12px !important;
+    /* frosted glass: translucent white over the blurred page colours; no shadow (Master KMO: flat) */
+    background: var(--vs-dash-glass-bg) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-color: var(--vs-dash-glass-border) !important;
+    box-shadow: none !important;
+    --vs-chart-downloads: var(--vs-color-text-muted);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .vs-m-fbar input,
+  .vs-m-fbar .vs-field {
+    height: 48px;
+    border-radius: var(--vs-radius-full) !important;
+    background: var(--vs-color-surface) !important;
+    border: 1px solid var(--vs-color-border) !important;
+  }
+}
+
+.vs-modal-panel.sh-event-modal {
+  max-width: 55rem !important; /* design 880 px; DS Modal sets max-width inline, so !important */
+  border-radius: var(--vs-radius-xl);
+}
+
+@media (max-width: 767px) {
+  .vs-modal-overlay:has(.sh-event-modal) { padding: 0; }
+}
+
+@media (max-width: 767px) {
+  .vs-modal-panel.sh-event-modal {
+    max-width: none !important;
+    max-height: none !important;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+    padding: 20px 16px 32px;
+  }
+}
+
+.vs-ambient-bg {
+  background-color: var(--vs-ambient-base);
+  isolation: isolate;
+}
+
+.vs-ambient-bg::before {
+  /* Each glow fades out in eased steps (not one straight line to transparent), so its edge never shows as a band. */
+  --vs-ambient-size: 55% 50%;
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse var(--vs-ambient-size) at 0% 0%, var(--vs-ambient-top-left) 0%,
+      color-mix(in srgb, var(--vs-ambient-top-left) 74%, transparent) 14%, color-mix(in srgb, var(--vs-ambient-top-left) 46%, transparent) 32%,
+      color-mix(in srgb, var(--vs-ambient-top-left) 22%, transparent) 50%, color-mix(in srgb, var(--vs-ambient-top-left) 7%, transparent) 68%, transparent 86%),
+    radial-gradient(ellipse var(--vs-ambient-size) at 100% 0%, var(--vs-ambient-top-right) 0%,
+      color-mix(in srgb, var(--vs-ambient-top-right) 74%, transparent) 14%, color-mix(in srgb, var(--vs-ambient-top-right) 46%, transparent) 32%,
+      color-mix(in srgb, var(--vs-ambient-top-right) 22%, transparent) 50%, color-mix(in srgb, var(--vs-ambient-top-right) 7%, transparent) 68%, transparent 86%),
+    radial-gradient(ellipse var(--vs-ambient-size) at 0% 100%, var(--vs-ambient-bottom-left) 0%,
+      color-mix(in srgb, var(--vs-ambient-bottom-left) 74%, transparent) 14%, color-mix(in srgb, var(--vs-ambient-bottom-left) 46%, transparent) 32%,
+      color-mix(in srgb, var(--vs-ambient-bottom-left) 22%, transparent) 50%, color-mix(in srgb, var(--vs-ambient-bottom-left) 7%, transparent) 68%, transparent 86%),
+    radial-gradient(ellipse var(--vs-ambient-size) at 100% 100%, var(--vs-ambient-bottom-right) 0%,
+      color-mix(in srgb, var(--vs-ambient-bottom-right) 74%, transparent) 14%, color-mix(in srgb, var(--vs-ambient-bottom-right) 46%, transparent) 32%,
+      color-mix(in srgb, var(--vs-ambient-bottom-right) 22%, transparent) 50%, color-mix(in srgb, var(--vs-ambient-bottom-right) 7%, transparent) 68%, transparent 86%);
 }
