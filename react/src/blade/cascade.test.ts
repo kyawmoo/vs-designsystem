@@ -62,6 +62,18 @@ describe('VsCascade.auto', () => {
     expect(a.getAttribute('data-vs-cascade-state')).toBe('playing');
     expect(b.getAttribute('data-vs-cascade-state')).toBe('waiting'); // b waits for a, written before it
   });
+  it('items: while the page is parsed, a block is marked (hidden) as soon as it is inserted', async () => {
+    setLoading(true);
+    load().auto();
+    document.body.innerHTML = '<div data-vs-cascade data-vs-cascade-after="none" data-vs-cascade-items=".g > *"><div class="g"></div></div>';
+    await Promise.resolve();
+    const card = document.createElement('p');
+    document.querySelector('.g')!.appendChild(card); // the parser adds the next card
+    await Promise.resolve();
+    expect(card.hasAttribute('data-vs-cascade-item')).toBe(true);
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    expect(document.querySelector('[data-vs-cascade]')!.getAttribute('data-vs-cascade-state')).toBe('playing');
+  });
   it('after the page is parsed: plays them all at once', () => {
     setLoading(false);
     document.body.innerHTML = '<div data-vs-cascade data-vs-cascade-after="none"><p></p></div>';

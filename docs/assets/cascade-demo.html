@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cascade demo — VectorSticker Design System</title>
-<!-- Plain HTML + blade/cascade.js. A dashboard in four steps, in order: the Reveal curtain, then the page title, then the stat row,
-     then the widget grid (starting 200 ms before the stats end), then the chart. Used by the docs page (in an iframe) and for checks
+<!-- Plain HTML + blade/cascade.js. A dashboard in steps, in order: the Reveal curtain, then the page title, then the stat row,
+     then the widgets (two grids played as one flow with data-vs-cascade-items, starting 200 ms before the stats end), then the chart. Used by the docs page (in an iframe) and for checks
      in a real browser. -->
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/blade-components.css">
@@ -24,6 +24,7 @@
   .demo-box small { display: block; margin-top: 4px; color: var(--vs-color-text-muted); font-size: 12px; }
   .demo-stats .demo-box { min-height: 64px; }
   .demo-grid .demo-box { min-height: 96px; }
+  .demo-grid--3 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .demo-wide { grid-column: span 2; }
   .demo-chart { min-height: 140px; }
 </style>
@@ -36,7 +37,11 @@
 </div>
 
 <div data-vs-cascade data-vs-cascade-name="stats" data-vs-cascade-after="title" class="demo-stats" id="stats"></div>
-<div data-vs-cascade data-vs-cascade-name="widgets" data-vs-cascade-after="stats" data-vs-cascade-offset="-200" class="demo-grid" id="widgets"></div>
+<!-- Two grids with different columns, one flow: items picks the cards of both. -->
+<div data-vs-cascade data-vs-cascade-name="widgets" data-vs-cascade-after="stats" data-vs-cascade-offset="-200" data-vs-cascade-items=".demo-grid > *">
+  <div class="demo-grid" id="widgets"></div>
+  <div class="demo-grid demo-grid--3" id="widgets2"></div>
+</div>
 <div data-vs-cascade data-vs-cascade-name="chart" data-vs-cascade-after="widgets">
   <div class="demo-box demo-chart">Sales chart<small>step 5: after the widgets</small></div>
 </div>
@@ -47,8 +52,11 @@
     var stats = ['Sales', 'Orders', 'Visitors', 'Downloads'];
     document.getElementById('stats').innerHTML = stats.map(function (s) { return '<div class="demo-box">' + s + '<small>step 3</small></div>'; }).join('');
     var html = '';
-    for (var i = 1; i <= 14; i++) html += '<div class="demo-box' + (i % 6 === 3 ? ' demo-wide' : '') + '">Widget ' + i + '<small>step 4</small></div>';
+    for (var i = 1; i <= 8; i++) html += '<div class="demo-box' + (i % 6 === 3 ? ' demo-wide' : '') + '">Widget ' + i + '<small>step 4</small></div>';
     document.getElementById('widgets').innerHTML = html;
+    html = '';
+    for (var j = 15; j <= 20; j++) html += '<div class="demo-box">Widget ' + j + '<small>step 4, second grid</small></div>';
+    document.getElementById('widgets2').innerHTML = html;
   })();
 </script>
 <script>

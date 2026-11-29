@@ -14,6 +14,11 @@ export interface CascadeProps extends React.HTMLAttributes<HTMLElement> {
   after?: string;
   /** Whole ms added to that moment (default 0). Negative starts earlier, so this cascade overlaps the end of the one it follows. */
   offset?: number;
+  /**
+   * Optional CSS selector: the blocks are the elements inside the container that match it, instead of its direct children, so several
+   * grids play as one flow in reading order (e.g. '.kpis > *, .grid > *'). A selector that is not valid falls back to the children.
+   */
+  items?: string;
   /** Whether it plays when it mounts (default true). Read once, when it mounts. false renders the blocks plain. */
   play?: boolean;
 }
@@ -27,7 +32,7 @@ const useBeforePaint = typeof window !== 'undefined' ? useLayoutEffect : useEffe
  * puts any component in that order. The animation is CSS (the vs-cascade block in styles.css, timed by --vs-motion-cascade-*).
  * It plays once, when it mounts; mount it again (a new `key`) to replay. Reduced motion: no animation, everything shown at once.
  */
-export function Cascade({ as: Tag = 'div', name, after, offset, play = true, ...rest }: CascadeProps) {
+export function Cascade({ as: Tag = 'div', name, after, offset, items, play = true, ...rest }: CascadeProps) {
   const ref = useRef<HTMLElement>(null);
   const shouldPlay = useRef(play).current;
   useBeforePaint(() => {
@@ -41,6 +46,7 @@ export function Cascade({ as: Tag = 'div', name, after, offset, play = true, ...
       data-vs-cascade=""
       data-vs-cascade-name={name || undefined}
       data-vs-cascade-after={after || undefined}
+      data-vs-cascade-items={items || undefined}
       data-vs-cascade-offset={typeof offset === 'number' && Number.isFinite(offset) ? Math.round(offset) : undefined}
     />
   );

@@ -277,7 +277,7 @@ if (!reactCascade) fail('react/src/styles.css has no vs-cascade block (vs-cascad
 if (!bladeCascade) fail('blade/components.css has no vs-cascade block (vs-cascade:start ... vs-cascade:end)');
 if (reactCascade && bladeCascade && reactCascade !== bladeCascade) fail('the vs-cascade block differs between react/src/styles.css and blade/components.css (copy one into the other)');
 for (const m of (reactCascade || '').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/var\((--vs-[a-z0-9-]+)[,)]/g)) if (!tokens.has(m[1]) && m[1] !== '--vs-cascade-delay') fail(`the vs-cascade block reads ${m[1]}, which tokens.css does not define`);
-if (reactCascade && !/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[data-vs-cascade-state\] > \*\s*\{\s*animation:\s*none;/.test(reactCascade)) fail('the vs-cascade block must switch the animation off under prefers-reduced-motion');
+if (reactCascade && !/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[data-vs-cascade\]\[data-vs-cascade-state='waiting'\]:not\(\[data-vs-cascade-items\]\) > \*,[^{]*\[data-vs-cascade\]\[data-vs-cascade-state='playing'\] \[data-vs-cascade-item\]\s*\{\s*animation:\s*none;/.test(reactCascade)) fail('the vs-cascade block must switch the animation off under prefers-reduced-motion');
 if (read('blade/cascade.js') !== read('docs/assets/cascade.js')) fail('docs/assets/cascade.js differs from blade/cascade.js (copy it)');
 
 // The Blade count-up script has a copy for the docs site; they must be the same file.

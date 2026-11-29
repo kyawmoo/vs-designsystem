@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-11-29 - Cascade `items`: several grids in one flow
+
+- Asked: Master KMO: apply Cascade to the Reports Overview page; decision (c): first let one cascade play the cards of several grids as one flow (the Overview desktop has four grids with different columns), then use it there.
+- Changed: `items` (React prop, `data-vs-cascade-items`, `<x-vs-cascade items>`): a CSS selector; the blocks are the matching elements inside the container, marked `data-vs-cascade-item` (the CSS animates only those, the grids do not move); a match inside another match is left out; an invalid selector falls back to the children; blocks added while it waits are marked when it starts; `VsCascade.auto()` marks them as the page is parsed. Demo: the widgets are two grids in one flow. Tests in the shared suite (both runtimes), React and `auto()` tests. Found with the real Reports Overview: the dashboard theme's own card entrance (fixed `nth-child` delays) overrode the cascade's delays and played again when the cascade ended; now cards inside a `[data-vs-cascade]` have no theme entrance, and the cascade selectors carry three attribute parts so they outweigh it. Same check found the reduced-motion backstop had become weaker than the main rule; it now uses the same selectors.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the Blade component inside Laravel.
+
+---
+
 ## 2026-11-29 - Cascade animation (blocks one by one, faster and faster, in order)
 
 - Asked: Master KMO: a new animation; the blocks of a page appear one by one from the top left, row by row, slow at first and then faster. Several animations on one page must be put in order ("which animation after which component"). A low-fi POC was approved first.

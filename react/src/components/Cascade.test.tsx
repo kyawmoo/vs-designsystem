@@ -29,6 +29,18 @@ describe('Cascade (React component)', () => {
     expect(Array.from(el.children).map((c) => (c as HTMLElement).style.getPropertyValue('--vs-cascade-delay'))).toEqual(['0ms', '180ms']);
   });
 
+  it('items prop: written as data-vs-cascade-items; the matching cards of several grids play as one flow', () => {
+    const { container } = render(
+      <Cascade className="c" after="none" items=".g > *">
+        <div className="g"><article /><article /></div>
+        <div className="g"><article /></div>
+      </Cascade>,
+    );
+    const el = container.querySelector('.c')!;
+    expect(el.getAttribute('data-vs-cascade-items')).toBe('.g > *');
+    expect(Array.from(el.querySelectorAll('article')).map((a) => (a as HTMLElement).style.getPropertyValue('--vs-cascade-delay'))).toEqual(['0ms', '180ms', '333ms']);
+  });
+
   it('play={false}: plain blocks, no state', () => {
     const { container } = render(<Cascade play={false} after="none"><div /></Cascade>);
     expect(state(container.firstElementChild)).toBeNull();
