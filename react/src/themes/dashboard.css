@@ -175,6 +175,12 @@
 :nth-child(7) > .vs-summary-card { animation-delay: 600ms; }
 :is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget):nth-child(n + 8),
 :nth-child(n + 8) > .vs-summary-card { animation-delay: 700ms; }
+/* Inside a Cascade (docs: Cascade) the cascade alone moves the cards, so they have no entrance of their own. Without this a card
+   would play this entrance under the cascade, and again when the cascade ends (this rule applies again once its attributes go). The
+   cascade's own rules outweigh this one, so a card that is itself a cascade block still plays the cascade. */
+[data-vs-cascade] :is(.vs-card, .vs-summary-card, .vs-table-card, .dashboard-widget) {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .vs-card,
   .vs-summary-card,

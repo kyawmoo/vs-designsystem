@@ -18,6 +18,12 @@ describe('dashboard theme (opt-in theme of the reports site)', () => {
   it('rules use tokens only: no raw colour outside the :root blocks', () => {
     expect(rulesOnly).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/);
   });
+  it('cards inside a Cascade have no entrance of their own (it would play under the cascade and again when it ends)', () => {
+    expect(noComments).toMatch(/\[data-vs-cascade\] :is\(\.vs-card, \.vs-summary-card, \.vs-table-card, \.dashboard-widget\) \{\s*animation: none;/);
+    // The cascade's own selectors must outweigh it: three attribute parts against this rule's two.
+    const styles = fs.readFileSync(`${cwd}/src/styles.css`, 'utf8');
+    expect(styles).toContain("[data-vs-cascade][data-vs-cascade-state='waiting'] [data-vs-cascade-item],");
+  });
   it('styles the DS components it changes (SummaryCard, TableWidget, WidgetLoader, card entrance)', () => {
     for (const s of ['.vs-summary-badge', '.vs-summary-card--accent', '.vs-table-card', '.vs-widget-loader-ring', '@keyframes vs-widget-enter', '.dashboard-widget']) expect(css).toContain(s);
   });
