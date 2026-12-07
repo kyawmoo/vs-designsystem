@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chevron Steps — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-chevrons {
+  --demo-chevrons-point: 0.875rem;
+  font-family: var(--vs-font-family);
+}
+.demo-chevrons__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.25rem;
+}
+.demo-chevrons__step {
+  flex: 1 1 9rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
+  padding: 0.75rem calc(var(--demo-chevrons-point) + 0.5rem) 0.75rem calc(var(--demo-chevrons-point) + 0.75rem);
+  background: color-mix(in srgb, var(--vs-color-brand-primary) 14%, var(--vs-color-surface));
+  color: var(--vs-color-text-heading);
+  clip-path: polygon(0 0, calc(100% - var(--demo-chevrons-point)) 0, 100% 50%, calc(100% - var(--demo-chevrons-point)) 100%, 0 100%, var(--demo-chevrons-point) 50%);
+}
+.demo-chevrons__step--first {
+  padding-left: 0.875rem;
+  border-radius: var(--vs-radius-sm) 0 0 var(--vs-radius-sm);
+  clip-path: polygon(0 0, calc(100% - var(--demo-chevrons-point)) 0, 100% 50%, calc(100% - var(--demo-chevrons-point)) 100%, 0 100%);
+}
+.demo-chevrons__step--strong {
+  background: var(--vs-color-brand-secondary);
+  color: var(--vs-color-surface);
+}
+.demo-chevrons__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.demo-chevrons__info {
+  display: inline-flex;
+}
+.demo-chevrons__value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.demo-chevrons__note {
+  font-size: 12px;
+  color: var(--vs-color-text-body);
+}
+.demo-chevrons__step--strong .demo-chevrons__label,
+.demo-chevrons__step--strong .demo-chevrons__note {
+  color: var(--vs-color-surface);
+}
+.demo-chevrons__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.demo-chevrons__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+</head>
+<body data-page="chevron-steps">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Chevron Steps</p>
+    <h1>Chevron Steps</h1>
+    <p class="vs-docs-hero-lede">
+      A row of arrow-shaped steps for a visitor journey: label, big number and an optional note per step (issue #177). React only; plain markup, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/ChevronSteps.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <p>Four steps; the last one uses <code>tone="strong"</code>. In a narrow box the steps wrap onto the next row, so there is no sideways scroll.</p>
+    <div class="vs-docs-preview"><div class="demo-chevrons"><ol class="demo-chevrons__list" aria-label="Visitor journey, last 7 days"><li class="demo-chevrons__step demo-chevrons__step--first"><span class="demo-chevrons__label">Visited</span><span class="demo-chevrons__value">12,480</span></li><li class="demo-chevrons__step"><span class="demo-chevrons__label">Saw an item</span><span class="demo-chevrons__value">6,620</span><span class="demo-chevrons__note">53% of visitors</span></li><li class="demo-chevrons__step"><span class="demo-chevrons__label">Clicked Download</span><span class="demo-chevrons__value">1,310</span><span class="demo-chevrons__note">20% of item viewers</span></li><li class="demo-chevrons__step demo-chevrons__step--strong"><span class="demo-chevrons__label">Downloaded</span><span class="demo-chevrons__value">1,184</span><span class="demo-chevrons__note">90% of clicks</span></li></ol></div></div>
+
+    <h2>Missing value</h2>
+    <p>A step with no value shows a dash (screen readers hear "No data"), never 0. A real 0 is written as 0.</p>
+    <div class="vs-docs-preview"><div class="demo-chevrons"><ol class="demo-chevrons__list" aria-label="Sign-up journey"><li class="demo-chevrons__step demo-chevrons__step--first"><span class="demo-chevrons__label">Opened sign-up</span><span class="demo-chevrons__value">420</span></li><li class="demo-chevrons__step"><span class="demo-chevrons__label">Filled the form</span><span class="demo-chevrons__value demo-chevrons__value--missing"><span aria-hidden="true">–</span><span class="demo-chevrons__sr">No data</span></span><span class="demo-chevrons__note">Not tracked yet</span></li><li class="demo-chevrons__step demo-chevrons__step--strong"><span class="demo-chevrons__label">Signed up</span><span class="demo-chevrons__value">96</span></li></ol></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-chevrons"><p class="demo-chevrons__empty">No visits in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No steps shows only the <code>empty</code> text. Use 2 to 5 steps.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { ChevronSteps } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;ChevronSteps</span> <span class="attr">ariaLabel</span>=<span class="str">"Visitor journey, last 7 days"</span>
+  <span class="attr">steps</span>=<span class="str">{[{ key: 'visited', label: 'Visited', value: 12480 },
+          { key: 'downloaded', label: 'Downloaded', value: 1184, note: '9% of visitors', tone: 'strong' }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>steps</code></td><td><code>{ key, label, value, note?, info?, tone? }[]</code>; <code>value</code> is a number, or <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>names the journey (required)</td><td></td></tr>
+        <tr><td><code>tone</code> (per step)</td><td><code>soft</code> | <code>strong</code></td><td><code>soft</code></td></tr>
+        <tr><td><code>info</code> (per step)</td><td>slot after the label, e.g. an info button in a <a href="/components/tooltip.html">Tooltip</a></td><td></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the numbers</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>empty</code></td><td>text when there are no steps</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Colours</h2>
+    <p>Soft: a light tint of <code>--vs-color-brand-primary</code> with heading text. Strong: <code>--vs-color-brand-secondary</code> with white text (15.9:1). Tokens only, no hex.</p>
+
+    <h2>Accessibility</h2>
+    <p>The steps are an ordered list named by <code>ariaLabel</code>, and every label, value and note is real text, so screen readers read the whole journey in order. It is not <code>role="img"</code> on purpose: that would hide the text and any info button inside. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

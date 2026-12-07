@@ -77,6 +77,8 @@ export { GaugeChart, gaugeShare, gaugePercentText } from './components/GaugeChar
 export type { GaugeChartProps } from './components/GaugeChart';
 export { WaffleChart, waffleAmount, waffleSquares } from './components/WaffleChart';
 export type { WaffleChartProps, WafflePart } from './components/WaffleChart';
+export { ChevronSteps, chevronValueText, CHEVRON_MISSING } from './components/ChevronSteps';
+export type { ChevronStepsProps, ChevronStep, ChevronStepTone } from './components/ChevronSteps';
 export { RankPill } from './components/RankPill';
 export type { RankPillProps, RankPillTone } from './components/RankPill';
 
