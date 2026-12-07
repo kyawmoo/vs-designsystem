@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lollipop Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-lollipop {
+  --demo-lollipop-dot: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vs-font-family);
+}
+.demo-lollipop--horizontal .demo-lollipop__plot {
+  display: grid;
+  gap: 0.5rem;
+}
+.demo-lollipop__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+}
+.demo-lollipop__label {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.demo-lollipop__track {
+  position: relative;
+  height: var(--demo-lollipop-dot);
+  margin-right: calc(var(--demo-lollipop-dot) / 2);
+}
+.demo-lollipop__stick {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--demo-lollipop-color);
+}
+.demo-lollipop__dot {
+  position: absolute;
+  width: var(--demo-lollipop-dot);
+  height: var(--demo-lollipop-dot);
+  box-sizing: border-box;
+  border: 2px solid var(--demo-lollipop-color);
+  border-radius: 50%;
+  background: var(--demo-lollipop-color);
+}
+.demo-lollipop--horizontal .demo-lollipop__dot {
+  top: 0;
+  transform: translateX(-50%);
+}
+.demo-lollipop__dot--running {
+  background: var(--vs-color-surface);
+}
+.demo-lollipop__value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.demo-lollipop__row--gap .demo-lollipop__value {
+  font-weight: 400;
+  color: var(--vs-color-text-body);
+}
+.demo-lollipop--vertical .demo-lollipop__plot {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.demo-lollipop__col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+}
+.demo-lollipop__stem {
+  position: relative;
+  width: 2px;
+  background: var(--demo-lollipop-color);
+}
+.demo-lollipop--vertical .demo-lollipop__dot {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.demo-lollipop--vertical .demo-lollipop__value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -0.5rem);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.demo-lollipop__axis {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+.demo-lollipop__axis span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 11px;
+  color: var(--vs-chart-axis-text);
+}
+.demo-lollipop__note {
+  margin: 0.625rem 0 0;
+  font-size: 12px;
+  color: var(--vs-color-text-body);
+}
+.demo-lollipop__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+/* Docs only: the preview card scrolls sideways with no padding, which would clip the outer glyph edges. */
+.vs-docs-preview > .demo-lollipop { box-sizing: border-box; padding: 0 2px; }
+</style>
+</head>
+<body data-page="lollipop-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Lollipop Chart</p>
+    <h1>Lollipop Chart</h1>
+    <p class="vs-docs-hero-lede">
+      A thin line ending in a dot: horizontal for ranked rows, vertical for weekly numbers (issue #179). React only; plain markup, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/LollipopChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Horizontal</h2>
+    <p>Ranked sources: label, line, dot, value. The largest value has the longest line; sort the rows yourself.</p>
+    <div class="vs-docs-preview"><div class="demo-lollipop demo-lollipop--horizontal" style="--demo-lollipop-color:var(--vs-chart-line-primary)"><div class="demo-lollipop__plot" role="img" aria-label="Downloads by source: Google 420, Direct 180, Pinterest 95, Facebook 40"><div class="demo-lollipop__row"><span class="demo-lollipop__label">Google</span><span class="demo-lollipop__track"><span class="demo-lollipop__stick" style="width:100%"></span><span class="demo-lollipop__dot" style="left:100%"></span></span><span class="demo-lollipop__value">420</span></div><div class="demo-lollipop__row"><span class="demo-lollipop__label">Direct</span><span class="demo-lollipop__track"><span class="demo-lollipop__stick" style="width:42.9%"></span><span class="demo-lollipop__dot" style="left:42.9%"></span></span><span class="demo-lollipop__value">180</span></div><div class="demo-lollipop__row"><span class="demo-lollipop__label">Pinterest</span><span class="demo-lollipop__track"><span class="demo-lollipop__stick" style="width:22.6%"></span><span class="demo-lollipop__dot" style="left:22.6%"></span></span><span class="demo-lollipop__value">95</span></div><div class="demo-lollipop__row"><span class="demo-lollipop__label">Facebook</span><span class="demo-lollipop__track"><span class="demo-lollipop__stick" style="width:9.5%"></span><span class="demo-lollipop__dot" style="left:9.5%"></span></span><span class="demo-lollipop__value">40</span></div></div></div></div>
+
+    <h2>Vertical, with a running week</h2>
+    <p>Weeks with labels below. 23 Nov has no data: a gap, never 0. The running week has a hollow dot and a "*" after its label, explained in the note.</p>
+    <div class="vs-docs-preview"><div class="demo-lollipop demo-lollipop--vertical" style="--demo-lollipop-color:var(--vs-chart-line-primary)"><div class="demo-lollipop__plot" style="grid-template-columns:repeat(6, minmax(0, 1fr));height:160px" role="img" aria-label="Returning downloaders by week"><div class="demo-lollipop__col"><span class="demo-lollipop__stem" style="height:66.7%"><span class="demo-lollipop__value">28</span><span class="demo-lollipop__dot"></span></span></div><div class="demo-lollipop__col"><span class="demo-lollipop__stem" style="height:83.3%"><span class="demo-lollipop__value">35</span><span class="demo-lollipop__dot"></span></span></div><div class="demo-lollipop__col"><span class="demo-lollipop__stem" style="height:71.4%"><span class="demo-lollipop__value">30</span><span class="demo-lollipop__dot"></span></span></div><div class="demo-lollipop__col demo-lollipop__col--gap"></div><div class="demo-lollipop__col"><span class="demo-lollipop__stem" style="height:100%"><span class="demo-lollipop__value">42</span><span class="demo-lollipop__dot"></span></span></div><div class="demo-lollipop__col"><span class="demo-lollipop__stem" style="height:28.6%"><span class="demo-lollipop__value">12</span><span class="demo-lollipop__dot demo-lollipop__dot--running"></span></span></div></div><div class="demo-lollipop__axis" style="grid-template-columns:repeat(6, minmax(0, 1fr))" aria-hidden="true"><span>2 Nov</span><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec*</span></div><p class="demo-lollipop__note">* Week still running</p></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-lollipop demo-lollipop--horizontal"><p class="demo-lollipop__empty">No downloads in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No items, or no item with a value, shows only the <code>empty</code> text. A negative or non-finite value counts as missing. A real 0 is drawn as 0.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { LollipopChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;LollipopChart</span> <span class="attr">orientation</span>=<span class="str">"vertical"</span> <span class="attr">ariaLabel</span>=<span class="str">"Returning downloaders by week"</span>
+  <span class="attr">items</span>=<span class="str">{[{ key: '30-nov', label: '30 Nov', value: 42 },
+          { key: '7-dec', label: '7 Dec', value: 12, running: true }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>items</code></td><td><code>{ key, label, value, running?, title? }[]</code>; <code>value</code> is a number, or <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart; include the main numbers (required)</td><td></td></tr>
+        <tr><td><code>orientation</code></td><td><code>horizontal</code> | <code>vertical</code></td><td><code>horizontal</code></td></tr>
+        <tr><td><code>color</code></td><td>any CSS colour or <code>var(--token)</code></td><td><code>var(--vs-chart-line-primary)</code></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the values</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>height</code></td><td>vertical plot height in px</td><td><code>160</code></td></tr>
+        <tr><td><code>runningNote</code></td><td>note shown when an item is running</td><td>"Week still running"</td></tr>
+        <tr><td><code>empty</code></td><td>text when there is nothing to draw</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Accessibility</h2>
+    <p>The plot is <code>role="img"</code> with your <code>ariaLabel</code>; put the main numbers in it. The running-week note is real text, and the running week is marked by shape (hollow dot) and by "*", not by colour alone. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

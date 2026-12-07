@@ -205,6 +205,13 @@ needRule('.vs-chevrons__step--strong', 'color: var(--vs-color-surface)');
 needRule('.vs-chevrons__label', 'color: var(--vs-color-text-body)');
 needRule('.vs-chevrons__note', 'color: var(--vs-color-text-body)');
 
+// LollipopChart (7 Dec 2026, issue #179): the running week is a hollow dot; the texts use the heading, body and axis colours.
+needRule('.vs-lollipop__dot--running', 'background: var(--vs-color-surface)');
+needRule('.vs-lollipop__label', 'color: var(--vs-color-text-body)');
+needRule('.vs-lollipop__value', 'color: var(--vs-color-text-heading)');
+needRule('.vs-lollipop__axis span', 'color: var(--vs-chart-axis-text)');
+needRule('.vs-lollipop__note', 'color: var(--vs-color-text-body)');
+
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
 need('rank pill: dark text on the lime pill', '--vs-color-brand-secondary', '--vs-color-brand-accent', 4.5);
