@@ -83,6 +83,8 @@ export { LollipopChart, lollipopLengths, lollipopValue, LOLLIPOP_MISSING } from 
 export type { LollipopChartProps, LollipopItem } from './components/LollipopChart';
 export { CategoryAreaChart, categorySegments, categoryValue, categoryX } from './components/CategoryAreaChart';
 export type { CategoryAreaChartProps, CategoryPoint } from './components/CategoryAreaChart';
+export { RingsChart, ringShare, ringRadius, ringHole, ringColor, RINGS_MISSING } from './components/RingsChart';
+export type { RingsChartProps, Ring } from './components/RingsChart';
 export { RankPill } from './components/RankPill';
 export type { RankPillProps, RankPillTone } from './components/RankPill';
 
