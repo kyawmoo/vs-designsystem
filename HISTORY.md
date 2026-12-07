@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - ChevronSteps (issue #177)
+
+- Asked: Master KMO: next chart ticket after the waffle; one pull request per ticket.
+- Changed: new `react/src/components/ChevronSteps.tsx` (arrow-shaped steps, first flat on the left, label, big number, optional note and info slot, `soft`/`strong` tone, a dash and "No data" for a missing value, `empty` text with no steps; steps wrap in a narrow box); tests; `vs-chevrons` CSS; check-tokens rules; docs page `components/chevron-steps.html` and menu entry. An ordered list, not `role="img"`, so the text and an info button stay readable.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - WaffleChart (issue #181)
 
 - Asked: Master KMO: next chart ticket after the gauge; one pull request per ticket.

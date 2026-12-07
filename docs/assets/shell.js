@@ -65,6 +65,7 @@
             { id: 'donut-chart', label: 'Donut Chart', href: '/components/donut-chart.html', icon: 'chart-pie' },
             { id: 'gauge-chart', label: 'Gauge Chart', href: '/components/gauge-chart.html', icon: 'gauge' },
             { id: 'waffle-chart', label: 'Waffle Chart', href: '/components/waffle-chart.html', icon: 'grid-3x3' },
+            { id: 'chevron-steps', label: 'Chevron Steps', href: '/components/chevron-steps.html', icon: 'chevrons-right' },
             { id: 'stacked-bar', label: 'Stacked Bar', href: '/components/stacked-bar.html', icon: 'align-end-horizontal' },
             { id: 'weekly-column-chart', label: 'Weekly Column Chart', href: '/components/weekly-column-chart.html', icon: 'chart-column' },
           ],

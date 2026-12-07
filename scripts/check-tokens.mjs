@@ -198,6 +198,13 @@ needRule('.vs-waffle__legend-label', 'color: var(--vs-color-text-body)');
 needRule('.vs-waffle__legend-value', 'color: var(--vs-color-text-heading)');
 needRule('.vs-waffle__legend-pct', 'color: var(--vs-color-text-body)');
 
+// ChevronSteps (7 Dec 2026, issue #177): soft steps use the heading colour, strong steps a dark fill with white text.
+needRule('.vs-chevrons__step', 'color: var(--vs-color-text-heading)');
+needRule('.vs-chevrons__step--strong', 'background: var(--vs-color-brand-secondary)');
+needRule('.vs-chevrons__step--strong', 'color: var(--vs-color-surface)');
+needRule('.vs-chevrons__label', 'color: var(--vs-color-text-body)');
+needRule('.vs-chevrons__note', 'color: var(--vs-color-text-body)');
+
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
 need('rank pill: dark text on the lime pill', '--vs-color-brand-secondary', '--vs-color-brand-accent', 4.5);
