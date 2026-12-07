@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Category Area Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-area-chart {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.75rem 6px 0;
+  font-family: var(--vs-font-family);
+}
+.demo-area-chart__plot {
+  position: relative;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.demo-area-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.demo-area-chart__area {
+  fill: color-mix(in srgb, var(--demo-area-chart-color) 14%, transparent);
+  stroke: none;
+}
+.demo-area-chart__line {
+  fill: none;
+  stroke: var(--demo-area-chart-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.demo-area-chart__first,
+.demo-area-chart__dot--lone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.demo-area-chart__first {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+.demo-area-chart__dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--vs-color-surface);
+  border-radius: 50%;
+  background: var(--demo-area-chart-color);
+}
+.demo-area-chart__value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateY(-0.25rem);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.demo-area-chart__axis {
+  position: relative;
+  height: 1rem;
+  margin-top: 0.375rem;
+}
+.demo-area-chart__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--vs-chart-axis-text);
+}
+.demo-area-chart__tick--start {
+  transform: none;
+}
+.demo-area-chart__tick--end {
+  transform: translateX(-100%);
+}
+.demo-area-chart--empty {
+  padding-top: 0;
+}
+.demo-area-chart__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+</style>
+</head>
+<body data-page="category-area-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Category Area Chart</p>
+    <h1>Category Area Chart</h1>
+    <p class="vs-docs-hero-lede">
+      One series over ordered categories (position 1 to 12, not dates): a line with the area under it, the first point marked (issue #180). React only; plain SVG, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/CategoryAreaChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <p>Item clicks by position on the page, 12 positions, every label on the axis.</p>
+    <div class="vs-docs-preview"><div class="demo-area-chart" style="--demo-area-chart-color:var(--vs-chart-line-primary)"><div class="demo-area-chart__plot" style="height:160px" role="img" aria-label="Item clicks by position on the page: position 1 gets 1,240, position 12 gets 160"><svg class="demo-area-chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="demo-area-chart__area" d="M0 0 L9.09 22.58 L18.18 34.68 L27.27 44.35 L36.36 54.84 L45.45 62.1 L54.55 67.74 L63.64 73.39 L72.73 77.42 L81.82 81.45 L90.91 84.68 L100 87.1 L100 100 L0 100 Z"></path><path class="demo-area-chart__line" d="M0 0 L9.09 22.58 L18.18 34.68 L27.27 44.35 L36.36 54.84 L45.45 62.1 L54.55 67.74 L63.64 73.39 L72.73 77.42 L81.82 81.45 L90.91 84.68 L100 87.1" vector-effect="non-scaling-stroke"></path></g></svg><span class="demo-area-chart__first" style="left:0%;top:0%"><span class="demo-area-chart__dot"></span><span class="demo-area-chart__value">1,240</span></span></div><div class="demo-area-chart__axis" aria-hidden="true"><span class="demo-area-chart__tick demo-area-chart__tick--start" style="left:0%">1</span><span class="demo-area-chart__tick" style="left:9.09%">2</span><span class="demo-area-chart__tick" style="left:18.18%">3</span><span class="demo-area-chart__tick" style="left:27.27%">4</span><span class="demo-area-chart__tick" style="left:36.36%">5</span><span class="demo-area-chart__tick" style="left:45.45%">6</span><span class="demo-area-chart__tick" style="left:54.55%">7</span><span class="demo-area-chart__tick" style="left:63.64%">8</span><span class="demo-area-chart__tick" style="left:72.73%">9</span><span class="demo-area-chart__tick" style="left:81.82%">10</span><span class="demo-area-chart__tick" style="left:90.91%">11</span><span class="demo-area-chart__tick demo-area-chart__tick--end" style="left:100%">12</span></div></div></div>
+
+    <h2>Missing values, end labels only</h2>
+    <p>Positions 6 and 7 have no data: the line and the area stop and start again (a gap, never a drop to 0). <code>axisLabels="ends"</code> writes only the first and the last label.</p>
+    <div class="vs-docs-preview"><div class="demo-area-chart" style="--demo-area-chart-color:var(--vs-chart-line-primary)"><div class="demo-area-chart__plot" style="height:160px" role="img" aria-label="Item clicks by position, positions 6 and 7 not tracked"><svg class="demo-area-chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="demo-area-chart__area" d="M0 0 L9.09 22.58 L18.18 34.68 L27.27 44.35 L36.36 54.84 L36.36 100 L0 100 Z"></path><path class="demo-area-chart__line" d="M0 0 L9.09 22.58 L18.18 34.68 L27.27 44.35 L36.36 54.84" vector-effect="non-scaling-stroke"></path></g><g><path class="demo-area-chart__area" d="M63.64 73.39 L72.73 77.42 L81.82 81.45 L90.91 84.68 L100 87.1 L100 100 L63.64 100 Z"></path><path class="demo-area-chart__line" d="M63.64 73.39 L72.73 77.42 L81.82 81.45 L90.91 84.68 L100 87.1" vector-effect="non-scaling-stroke"></path></g></svg><span class="demo-area-chart__first" style="left:0%;top:0%"><span class="demo-area-chart__dot"></span><span class="demo-area-chart__value">1,240</span></span></div><div class="demo-area-chart__axis" aria-hidden="true"><span class="demo-area-chart__tick demo-area-chart__tick--start" style="left:0%">1</span><span class="demo-area-chart__tick demo-area-chart__tick--end" style="left:100%">12</span></div></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-area-chart demo-area-chart--empty"><p class="demo-area-chart__empty">No item clicks in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No points, or no point with a value, shows only the <code>empty</code> text. A negative or non-finite value counts as missing. A point with no neighbour is drawn as a dot. For values over dates use <a href="/components/line-chart.html">Line Chart</a>.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { CategoryAreaChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;CategoryAreaChart</span> <span class="attr">ariaLabel</span>=<span class="str">"Item clicks by position: 1 gets 1,240"</span>
+  <span class="attr">points</span>=<span class="str">{[{ key: '1', label: '1', value: 1240 }, { key: '2', label: '2', value: 960 }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>points</code></td><td><code>{ key, label, value }[]</code> in order; <code>value</code> is a number, or <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart; include the main numbers (required)</td><td></td></tr>
+        <tr><td><code>axisLabels</code></td><td><code>all</code> | <code>ends</code></td><td><code>all</code></td></tr>
+        <tr><td><code>markFirst</code></td><td>dot and value on the first point</td><td><code>true</code></td></tr>
+        <tr><td><code>color</code></td><td>any CSS colour or <code>var(--token)</code></td><td><code>var(--vs-chart-line-primary)</code></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the first point's value</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>height</code></td><td>plot height in px</td><td><code>160</code></td></tr>
+        <tr><td><code>empty</code></td><td>text when there is nothing to draw</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Accessibility</h2>
+    <p>The plot is <code>role="img"</code> with your <code>ariaLabel</code>; put the main numbers in it. The axis labels are visible text. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

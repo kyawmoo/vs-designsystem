@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - CategoryAreaChart (issue #180)
+
+- Asked: Master KMO: next chart ticket after the lollipop; one pull request per ticket.
+- Changed: new `react/src/components/CategoryAreaChart.tsx` (one series over ordered categories, not dates; line with the area under it; first point marked with a dot and its value; `axisLabels` `all` or `ends`; a missing value breaks the line, a lone point is a dot; `empty` text when nothing has a value; plain SVG); tests; `vs-area-chart` CSS; check-tokens rules; docs page `components/category-area-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - LollipopChart (issue #179)
 
 - Asked: Master KMO: next chart ticket after the chevron steps; one pull request per ticket.

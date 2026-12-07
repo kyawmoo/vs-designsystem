@@ -81,6 +81,8 @@ export { ChevronSteps, chevronValueText, CHEVRON_MISSING } from './components/Ch
 export type { ChevronStepsProps, ChevronStep, ChevronStepTone } from './components/ChevronSteps';
 export { LollipopChart, lollipopLengths, lollipopValue, LOLLIPOP_MISSING } from './components/LollipopChart';
 export type { LollipopChartProps, LollipopItem } from './components/LollipopChart';
+export { CategoryAreaChart, categorySegments, categoryValue, categoryX } from './components/CategoryAreaChart';
+export type { CategoryAreaChartProps, CategoryPoint } from './components/CategoryAreaChart';
 export { RankPill } from './components/RankPill';
 export type { RankPillProps, RankPillTone } from './components/RankPill';
 

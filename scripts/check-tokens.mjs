@@ -212,6 +212,13 @@ needRule('.vs-lollipop__value', 'color: var(--vs-color-text-heading)');
 needRule('.vs-lollipop__axis span', 'color: var(--vs-chart-axis-text)');
 needRule('.vs-lollipop__note', 'color: var(--vs-color-text-body)');
 
+// CategoryAreaChart (7 Dec 2026, issue #180): the area is a light tint of the line colour; the texts use the heading and axis colours.
+needRule('.vs-area-chart__area', 'fill: color-mix(in srgb, var(--vs-area-chart-color) 14%, transparent)');
+needRule('.vs-area-chart__line', 'stroke: var(--vs-area-chart-color)');
+needRule('.vs-area-chart__value', 'color: var(--vs-color-text-heading)');
+needRule('.vs-area-chart__tick', 'color: var(--vs-chart-axis-text)');
+needRule('.vs-area-chart__empty', 'color: var(--vs-color-text-body)');
+
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
 need('rank pill: dark text on the lime pill', '--vs-color-brand-secondary', '--vs-color-brand-accent', 4.5);
