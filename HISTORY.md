@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - RingsChart (issue #182)
+
+- Asked: Master KMO: next chart ticket after the category area chart; one pull request per ticket.
+- Changed: new `react/src/components/RingsChart.tsx` (2 or 3 concentric rings, each a share 0 to 100 of one whole, from the top clockwise over the meter track; first share big in the middle with an optional caption; a share of 0 is the track only; a missing share is a dashed track and a dash; `empty` text when no ring has a share; default colours dark, dark green, blue); tests; `vs-rings` CSS; check-tokens rules; docs page `components/rings-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - CategoryAreaChart (issue #180)
 
 - Asked: Master KMO: next chart ticket after the lollipop; one pull request per ticket.

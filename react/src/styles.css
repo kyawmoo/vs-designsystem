@@ -1527,6 +1527,95 @@
   color: var(--vs-color-text-body);
 }
 
+/* RingsChart (7 Dec 2026, issue #182). 2 or 3 concentric rings, each a share of one whole, starting at the top and running clockwise
+   over the grey meter track. A missing share is a dashed track. The first ring's share is written big in the middle. No motion. */
+.vs-rings {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  font-family: var(--vs-font-family);
+}
+.vs-rings__dial {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+}
+.vs-rings__dial svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vs-rings__track {
+  stroke: var(--vs-meter-track);
+}
+.vs-rings__track--missing {
+  stroke: var(--vs-chart-axis-text);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.vs-rings__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.vs-rings__value {
+  font-size: 1.375rem;
+  line-height: 1.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.vs-rings__hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vs-rings__caption {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--vs-color-text-body);
+}
+.vs-rings__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 13px;
+}
+.vs-rings__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vs-rings__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--vs-radius-xs) - 2px);
+}
+.vs-rings__legend-label {
+  color: var(--vs-color-text-body);
+}
+.vs-rings__legend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.vs-rings__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+
 /* RankPill (Task 6, 23 Nov 2026): the position of an item in a ranking. Lime with dark text (rank 1, 13:1), dark with white text
    (15.9:1), or white with dark text and a border. The visible text is hidden from screen readers; .vs-rank__sr is what they read. */
 .vs-rank {

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rings Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-rings {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  font-family: var(--vs-font-family);
+}
+.demo-rings__dial {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+}
+.demo-rings__dial svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-rings__track {
+  stroke: var(--vs-meter-track);
+}
+.demo-rings__track--missing {
+  stroke: var(--vs-chart-axis-text);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.demo-rings__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.demo-rings__value {
+  font-size: 1.375rem;
+  line-height: 1.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.demo-rings__hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.demo-rings__caption {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--vs-color-text-body);
+}
+.demo-rings__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 13px;
+}
+.demo-rings__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.demo-rings__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--vs-radius-xs) - 2px);
+}
+.demo-rings__legend-label {
+  color: var(--vs-color-text-body);
+}
+.demo-rings__legend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.demo-rings__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+/* Docs only: the preview card scrolls sideways with no padding, which would clip the last legend row. */
+.vs-docs-preview > .demo-rings { box-sizing: border-box; padding: 2px; }
+</style>
+</head>
+<body data-page="rings-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Rings Chart</p>
+    <h1>Rings Chart</h1>
+    <p class="vs-docs-hero-lede">
+      2 or 3 concentric rings, each one share of the same whole, the first share written big in the middle (issue #182). React only; plain SVG, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/RingsChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Two rings</h2>
+    <p>Members make 52.6% of downloads but 1% of visitors. Every ring starts at the top and runs clockwise.</p>
+    <div class="vs-docs-preview"><div class="demo-rings"><div class="demo-rings__dial" style="width:200px"><svg viewBox="0 0 100 100" role="img" aria-label="Members make 52.6% of downloads and 1% of visitors"><g><circle class="demo-rings__track" cx="50" cy="50" r="46" fill="none" stroke-width="8"></circle><circle class="demo-rings__arc" cx="50" cy="50" r="46" fill="none" stroke="var(--vs-chart-donut-1)" stroke-width="8" pathLength="100" stroke-dasharray="52.6 100" transform="rotate(-90 50 50)"></circle></g><g><circle class="demo-rings__track" cx="50" cy="50" r="34" fill="none" stroke-width="8"></circle><circle class="demo-rings__arc" cx="50" cy="50" r="34" fill="none" stroke="var(--vs-chart-donut-2)" stroke-width="8" pathLength="100" stroke-dasharray="1 100" transform="rotate(-90 50 50)"></circle></g></svg><div class="demo-rings__center" aria-hidden="true"><div class="demo-rings__hole" style="width:56%"><strong class="demo-rings__value">52.6%</strong><span class="demo-rings__caption">of downloads</span></div></div></div><ul class="demo-rings__legend"><li class="demo-rings__legend-item"><span class="demo-rings__swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-rings__legend-label">Share of downloads</span><span class="demo-rings__legend-value">52.6%</span></li><li class="demo-rings__legend-item"><span class="demo-rings__swatch" style="background:var(--vs-chart-donut-2)" aria-hidden="true"></span><span class="demo-rings__legend-label">Share of visitors</span><span class="demo-rings__legend-value">1%</span></li></ul></div></div>
+
+    <h2>Three rings, a 0 and a missing share</h2>
+    <p>A share of 0 is the grey track only and reads 0%. A missing share is a thin dashed track and a dash in the legend, never 0.</p>
+    <div class="vs-docs-preview"><div class="demo-rings"><div class="demo-rings__dial" style="width:200px"><svg viewBox="0 0 100 100" role="img" aria-label="Three shares: 64%, 0%, not tracked"><g><circle class="demo-rings__track" cx="50" cy="50" r="46" fill="none" stroke-width="8"></circle><circle class="demo-rings__arc" cx="50" cy="50" r="46" fill="none" stroke="var(--vs-chart-donut-1)" stroke-width="8" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 50 50)"></circle></g><g><circle class="demo-rings__track" cx="50" cy="50" r="34" fill="none" stroke-width="8"></circle></g><g><circle class="demo-rings__track demo-rings__track--missing" cx="50" cy="50" r="22" fill="none" stroke-width="8"></circle></g></svg><div class="demo-rings__center" aria-hidden="true"><div class="demo-rings__hole" style="width:32%"><strong class="demo-rings__value">64%</strong></div></div></div><ul class="demo-rings__legend"><li class="demo-rings__legend-item"><span class="demo-rings__swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-rings__legend-label">Searches with a result</span><span class="demo-rings__legend-value">64%</span></li><li class="demo-rings__legend-item"><span class="demo-rings__swatch" style="background:var(--vs-chart-donut-2)" aria-hidden="true"></span><span class="demo-rings__legend-label">Searches with a click</span><span class="demo-rings__legend-value">0%</span></li><li class="demo-rings__legend-item"><span class="demo-rings__swatch" style="background:var(--vs-chart-donut-4)" aria-hidden="true"></span><span class="demo-rings__legend-label">Searches with a download</span><span class="demo-rings__legend-value">–</span></li></ul></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-rings"><p class="demo-rings__empty">No downloads in this range</p></div></div>
+    <div class="vs-docs-callout"><p>When no ring has a share, only the <code>empty</code> text shows. A share must be 0 to 100; anything else counts as missing. More than 3 rings: only the first 3 are drawn. For parts that add up to one whole use <a href="/components/donut-chart.html">Donut Chart</a>.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { RingsChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;RingsChart</span> <span class="attr">caption</span>=<span class="str">"of downloads"</span> <span class="attr">ariaLabel</span>=<span class="str">"Members: 52.6% of downloads, 1% of visitors"</span>
+  <span class="attr">rings</span>=<span class="str">{[{ key: 'downloads', label: 'Share of downloads', share: 52.6 },
+          { key: 'visitors', label: 'Share of visitors', share: 1 }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>rings</code></td><td><code>{ key, label, share, color? }[]</code>, outside in; <code>share</code> is 0 to 100, or <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart; include the shares (required)</td><td></td></tr>
+        <tr><td><code>caption</code></td><td>small text under the big value</td><td></td></tr>
+        <tr><td><code>size</code></td><td>width and height in px (shrinks to fit)</td><td><code>200</code></td></tr>
+        <tr><td><code>legend</code></td><td>show the legend</td><td><code>true</code></td></tr>
+        <tr><td><code>empty</code></td><td>text when no ring has a share</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Colours</h2>
+    <p>Rings use <code>--vs-chart-donut-1</code> (dark), <code>-2</code> (dark green) and <code>-4</code> (blue) in order, over the <code>--vs-meter-track</code> grey; a ring can bring its own <code>color</code>.</p>
+
+    <h2>Accessibility</h2>
+    <p>The rings are <code>role="img"</code> with your <code>ariaLabel</code>; the legend (swatch, name, share) is real text, so colour is never the only signal. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>
