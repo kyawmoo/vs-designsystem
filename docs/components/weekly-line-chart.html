@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weekly Line Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+/* Copy of the WeeklyColumnChart rules the line chart reuses (axis, Today, markers, legends). */
+.demo-weekly-chart {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vs-font-family);
+}
+.demo-weekly-chart__plot {
+  position: relative;
+  height: 11.875rem;
+  display: grid;
+  gap: 0.625rem;
+  align-items: end;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.demo-weekly-chart__col {
+  display: flex;
+  flex-direction: column-reverse;
+  height: 100%;
+}
+.demo-weekly-chart__bar {
+  width: 100%;
+}
+.demo-weekly-chart__col .demo-weekly-chart__bar:last-child {
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+.demo-weekly-chart__bar--partial {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--vs-color-surface) 55%, transparent) 0 4px, transparent 4px 8px);
+}
+.demo-weekly-chart__axis {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.375rem;
+}
+.demo-weekly-chart__axis span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--vs-chart-axis-text);
+}
+.demo-weekly-chart__today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1.5px dashed var(--vs-chart-today);
+  pointer-events: none;
+}
+.demo-weekly-chart__today span {
+  position: absolute;
+  top: -1rem;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--vs-color-text-heading);
+}
+.demo-weekly-chart__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--vs-chart-axis-text);
+  pointer-events: none;
+}
+.demo-weekly-chart__dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--vs-color-brand-secondary);
+  color: var(--vs-color-surface);
+}
+.demo-weekly-chart__marker .demo-weekly-chart__dot {
+  position: absolute;
+  left: -0.5625rem;
+}
+.demo-weekly-chart__dot--unconfirmed {
+  background: var(--vs-color-surface);
+  color: var(--vs-color-text-body);
+  border: 1px dashed var(--vs-chart-axis-text);
+}
+.demo-weekly-chart__legend,
+.demo-weekly-chart__markers {
+  list-style: none;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+  font-size: 12px;
+  color: var(--vs-color-text-body);
+}
+.demo-weekly-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.demo-weekly-chart__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--vs-radius-xs) - 2px);
+}
+.demo-weekly-chart__markers li {
+  display: inline-flex;
+  align-items: center;
+}
+.demo-weekly-chart__markers .demo-weekly-chart__dot {
+  margin-right: 0.375rem;
+}
+.demo-weekly-chart__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.demo-weekly-chart__empty {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: var(--vs-color-text-muted);
+}
+.demo-weekly-line {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vs-font-family);
+}
+.demo-weekly-line__plot {
+  position: relative;
+  height: 11.875rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.demo-weekly-line__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.demo-weekly-line__area {
+  fill-opacity: 0.12;
+  stroke: none;
+}
+.demo-weekly-line__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.demo-weekly-line__line--running {
+  stroke-dasharray: 4 4;
+  stroke-linecap: butt;
+}
+.demo-weekly-line__dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.demo-weekly-line__dot--running {
+  background: var(--vs-color-surface);
+}
+.demo-weekly-line__axis {
+  gap: 0;
+}
+.demo-weekly-line__empty {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+/* Docs only: the preview card scrolls sideways with no padding, which would clip the last legend row. */
+.vs-docs-preview > .demo-weekly-line { box-sizing: border-box; padding: 2px; }
+</style>
+</head>
+<body data-page="weekly-line-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Weekly Line Chart</p>
+    <h1>Weekly Line Chart</h1>
+    <p class="vs-docs-hero-lede">
+      The line form of <a href="/components/weekly-column-chart.html">Weekly Column Chart</a>, with the same props: one line per series over weeks, one empty future week, a Today line, change markers, and a dashed last segment for the running week (issue #183). React only; plain SVG, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/WeeklyLineChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Running week, Today and a marker</h2>
+    <p>Four whole weeks and the running week (<code>partial</code>): its segment is dashed and its dot hollow. One empty week follows the data (Chart Rule).</p>
+    <div class="vs-docs-preview"><div class="demo-weekly-line"><div class="demo-weekly-line__plot" role="img" aria-label="Links to our site per week: 40, 62, 51, 84, and 23 so far this week"><svg class="demo-weekly-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="demo-weekly-line__area" d="M8.33 52.38 L25 26.19 L41.67 39.29 L58.33 0 L75 72.62 L75 100 L8.33 100 Z" style="fill:var(--vs-chart-series-1)"></path><path class="demo-weekly-line__line" d="M8.33 52.38 L25 26.19 L41.67 39.29 L58.33 0" style="stroke:var(--vs-chart-series-1)" vector-effect="non-scaling-stroke"></path><path class="demo-weekly-line__line demo-weekly-line__line--running" d="M58.33 0 L75 72.62" style="stroke:var(--vs-chart-series-1)" vector-effect="non-scaling-stroke"></path></g></svg><span class="demo-weekly-line__dot" style="left:8.33%;top:52.38%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)" title="Week of 9 Nov: 40"></span><span class="demo-weekly-line__dot" style="left:25%;top:26.19%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)" title="Week of 16 Nov: 62"></span><span class="demo-weekly-line__dot" style="left:41.67%;top:39.29%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)" title="Week of 23 Nov: 51"></span><span class="demo-weekly-line__dot" style="left:58.33%;top:0%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)" title="Week of 30 Nov: 84"></span><span class="demo-weekly-line__dot demo-weekly-line__dot--running" style="left:75%;top:72.62%;border-color:var(--vs-chart-series-1)" title="Week of 7 Dec: 23"></span><div class="demo-weekly-chart__today" style="left:76.7%" aria-hidden="true"><span>Today</span></div><div class="demo-weekly-chart__marker" style="left:36.7%" aria-hidden="true"><b class="demo-weekly-chart__dot" style="top:0rem">1</b></div></div><div class="demo-weekly-chart__axis demo-weekly-line__axis" style="grid-template-columns:repeat(6, minmax(0, 1fr))" aria-hidden="true"><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec</span><span></span></div><ul class="demo-weekly-chart__legend"><li class="demo-weekly-chart__legend-item"><span class="demo-weekly-chart__swatch" style="background:var(--vs-chart-series-1)" aria-hidden="true"></span>Links to our site</li></ul><ul class="demo-weekly-chart__markers"><li><b class="demo-weekly-chart__dot" aria-hidden="true">1</b><span class="demo-weekly-chart__sr">1: </span>New download page 20 Nov</li></ul></div></div>
+
+    <h2>Two series and a missing week</h2>
+    <p>Each series is its own line (not stacked). 23 Nov has no data: both lines stop and start again, never a drop to 0.</p>
+    <div class="vs-docs-preview"><div class="demo-weekly-line"><div class="demo-weekly-line__plot" role="img" aria-label="Links per week, 23 Nov not tracked"><svg class="demo-weekly-line__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="demo-weekly-line__area" d="M8.33 42.31 L25 15.38 L25 100 L8.33 100 Z" style="fill:var(--vs-chart-series-1)"></path><path class="demo-weekly-line__line" d="M8.33 42.31 L25 15.38" style="stroke:var(--vs-chart-series-1)" vector-effect="non-scaling-stroke"></path></g><g><path class="demo-weekly-line__area" d="M58.33 0 L75 65.38 L75 100 L58.33 100 Z" style="fill:var(--vs-chart-series-1)"></path><path class="demo-weekly-line__line demo-weekly-line__line--running" d="M58.33 0 L75 65.38" style="stroke:var(--vs-chart-series-1)" vector-effect="non-scaling-stroke"></path></g><g><path class="demo-weekly-line__area" d="M8.33 76.92 L25 61.54 L25 100 L8.33 100 Z" style="fill:var(--vs-chart-line-primary)"></path><path class="demo-weekly-line__line" d="M8.33 76.92 L25 61.54" style="stroke:var(--vs-chart-line-primary)" vector-effect="non-scaling-stroke"></path></g><g><path class="demo-weekly-line__area" d="M58.33 50 L75 82.69 L75 100 L58.33 100 Z" style="fill:var(--vs-chart-line-primary)"></path><path class="demo-weekly-line__line demo-weekly-line__line--running" d="M58.33 50 L75 82.69" style="stroke:var(--vs-chart-line-primary)" vector-effect="non-scaling-stroke"></path></g></svg><span class="demo-weekly-line__dot" style="left:8.33%;top:42.31%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)"></span><span class="demo-weekly-line__dot" style="left:25%;top:15.38%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)"></span><span class="demo-weekly-line__dot" style="left:58.33%;top:0%;border-color:var(--vs-chart-series-1);background:var(--vs-chart-series-1)"></span><span class="demo-weekly-line__dot demo-weekly-line__dot--running" style="left:75%;top:65.38%;border-color:var(--vs-chart-series-1)"></span><span class="demo-weekly-line__dot" style="left:8.33%;top:76.92%;border-color:var(--vs-chart-line-primary);background:var(--vs-chart-line-primary)"></span><span class="demo-weekly-line__dot" style="left:25%;top:61.54%;border-color:var(--vs-chart-line-primary);background:var(--vs-chart-line-primary)"></span><span class="demo-weekly-line__dot" style="left:58.33%;top:50%;border-color:var(--vs-chart-line-primary);background:var(--vs-chart-line-primary)"></span><span class="demo-weekly-line__dot demo-weekly-line__dot--running" style="left:75%;top:82.69%;border-color:var(--vs-chart-line-primary)"></span><div class="demo-weekly-chart__today" style="left:73.3%" aria-hidden="true"><span>Today</span></div></div><div class="demo-weekly-chart__axis demo-weekly-line__axis" style="grid-template-columns:repeat(6, minmax(0, 1fr))" aria-hidden="true"><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec</span><span></span></div><ul class="demo-weekly-chart__legend"><li class="demo-weekly-chart__legend-item"><span class="demo-weekly-chart__swatch" style="background:var(--vs-chart-series-1)" aria-hidden="true"></span>File on our site</li><li class="demo-weekly-chart__legend-item"><span class="demo-weekly-chart__swatch" style="background:var(--vs-chart-line-primary)" aria-hidden="true"></span>Link elsewhere</li></ul></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-weekly-line"><p class="demo-weekly-line__empty">No links in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No weeks, or no week with a value, shows only the <code>empty</code> text. A negative or non-finite value counts as missing. A running week after a missing week is a hollow dot alone.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { WeeklyLineChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;WeeklyLineChart</span> <span class="attr">ariaLabel</span>=<span class="str">"Links per week: 84 at most"</span> <span class="attr">todayAt</span>=<span class="str">{4.6}</span>
+  <span class="attr">series</span>=<span class="str">{[{ label: 'Links to our site' }]}</span>
+  <span class="attr">columns</span>=<span class="str">{[{ key: '30-nov', label: '30 Nov', values: [84] },
+            { key: '7-dec', label: '7 Dec', values: [23], partial: true }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <p>The same as Weekly Column Chart (<code>columns</code>, <code>series</code>, <code>ariaLabel</code>, <code>todayAt</code>, <code>markers</code>, <code>empty</code>, <code>legend</code>), plus:</p>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>area</code></td><td>a light area under each line</td><td><code>true</code></td></tr>
+        <tr><td><code>columns[].values</code></td><td>one value per series, drawn as separate lines (not stacked); <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>columns[].partial</code></td><td>the week is still running: dashed segment into it, hollow dot</td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Accessibility</h2>
+    <p>The plot is <code>role="img"</code> with your <code>ariaLabel</code>; put the main numbers in it. The series and marker legends are real text. The running week is marked by shape (dashed line, hollow dot), not by colour alone. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>
