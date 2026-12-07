@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Category Column Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-category-columns {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vs-font-family);
+}
+.demo-category-columns__plot {
+  display: grid;
+  gap: 0.375rem;
+  align-items: end;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.demo-category-columns__col {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.demo-category-columns__bar {
+  position: relative;
+  width: 100%;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+.demo-category-columns__value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -0.25rem);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+/* The end values line up with the outer edges so they never run out of the box. */
+.demo-category-columns__col:first-child .demo-category-columns__value {
+  left: 0;
+  transform: translateY(-0.25rem);
+}
+.demo-category-columns__col:last-child .demo-category-columns__value {
+  left: auto;
+  right: 0;
+  transform: translateY(-0.25rem);
+}
+.demo-category-columns__axis {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+}
+.demo-category-columns__axis span {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--vs-chart-axis-text);
+}
+.demo-category-columns__empty {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+</style>
+</head>
+<body data-page="category-column-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Category Column Chart</p>
+    <h1>Category Column Chart</h1>
+    <p class="vs-docs-hero-lede">
+      One vertical column per category (position 1 to 12, then "more"), exactly one slot per column: no empty future slot and no Today line (issue #176). For weeks use <a href="/components/weekly-column-chart.html">Weekly Column Chart</a>. React only; plain markup.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/CategoryColumnChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>12 positions and "more"</h2>
+    <p>13 columns, no empty slot after the last. Each value is written above its column.</p>
+    <div class="vs-docs-preview"><div class="demo-category-columns"><div class="demo-category-columns__plot" style="grid-template-columns:repeat(13, minmax(0, 1fr));height:160px" role="img" aria-label="Item clicks by position: 1 gets 1,240, 12 gets 160, below 12 gets 620"><div class="demo-category-columns__col" title="Position 1: 1240"><span class="demo-category-columns__bar" style="height:100%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">1,240</span></span></div><div class="demo-category-columns__col" title="Position 2: 960"><span class="demo-category-columns__bar" style="height:77.4%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">960</span></span></div><div class="demo-category-columns__col" title="Position 3: 810"><span class="demo-category-columns__bar" style="height:65.3%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">810</span></span></div><div class="demo-category-columns__col" title="Position 4: 690"><span class="demo-category-columns__bar" style="height:55.6%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">690</span></span></div><div class="demo-category-columns__col" title="Position 5: 560"><span class="demo-category-columns__bar" style="height:45.2%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">560</span></span></div><div class="demo-category-columns__col" title="Position 6: 470"><span class="demo-category-columns__bar" style="height:37.9%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">470</span></span></div><div class="demo-category-columns__col" title="Position 7: 400"><span class="demo-category-columns__bar" style="height:32.3%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">400</span></span></div><div class="demo-category-columns__col" title="Position 8: 330"><span class="demo-category-columns__bar" style="height:26.6%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">330</span></span></div><div class="demo-category-columns__col" title="Position 9: 280"><span class="demo-category-columns__bar" style="height:22.6%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">280</span></span></div><div class="demo-category-columns__col" title="Position 10: 230"><span class="demo-category-columns__bar" style="height:18.5%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">230</span></span></div><div class="demo-category-columns__col" title="Position 11: 190"><span class="demo-category-columns__bar" style="height:15.3%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">190</span></span></div><div class="demo-category-columns__col" title="Position 12: 160"><span class="demo-category-columns__bar" style="height:12.9%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">160</span></span></div><div class="demo-category-columns__col" title="Below position 12: 620"><span class="demo-category-columns__bar" style="height:50%;background:var(--vs-chart-line-primary)"><span class="demo-category-columns__value">620</span></span></div></div><div class="demo-category-columns__axis" style="grid-template-columns:repeat(13, minmax(0, 1fr))" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>more</span></div></div></div>
+
+    <h2>Missing values, no value labels</h2>
+    <p>Positions 5 and 6 have no data: gaps, never 0. <code>showValues={false}</code> hides the numbers.</p>
+    <div class="vs-docs-preview"><div class="demo-category-columns"><div class="demo-category-columns__plot" style="grid-template-columns:repeat(8, minmax(0, 1fr));height:160px" role="img" aria-label="Item clicks by position, 5 and 6 not tracked"><div class="demo-category-columns__col" title="Position 1: 420"><span class="demo-category-columns__bar" style="height:100%;background:var(--vs-chart-line-primary)"></span></div><div class="demo-category-columns__col" title="Position 2: 300"><span class="demo-category-columns__bar" style="height:71.4%;background:var(--vs-chart-line-primary)"></span></div><div class="demo-category-columns__col" title="Position 3: 260"><span class="demo-category-columns__bar" style="height:61.9%;background:var(--vs-chart-line-primary)"></span></div><div class="demo-category-columns__col" title="Position 4: 210"><span class="demo-category-columns__bar" style="height:50%;background:var(--vs-chart-line-primary)"></span></div><div class="demo-category-columns__col demo-category-columns__col--gap" title="Position 5: no data"></div><div class="demo-category-columns__col demo-category-columns__col--gap" title="Position 6: no data"></div><div class="demo-category-columns__col" title="Position 7: 120"><span class="demo-category-columns__bar" style="height:28.6%;background:var(--vs-chart-line-primary)"></span></div><div class="demo-category-columns__col" title="Position 8: 90"><span class="demo-category-columns__bar" style="height:21.4%;background:var(--vs-chart-line-primary)"></span></div></div><div class="demo-category-columns__axis" style="grid-template-columns:repeat(8, minmax(0, 1fr))" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-category-columns"><p class="demo-category-columns__empty">No item clicks in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No columns, or no column with a value, shows only the <code>empty</code> text. A negative or non-finite value counts as missing. A real 0 is a flat column with "0". Keep labels short: at 390 px each column of 13 is about 20 px wide.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { CategoryColumnChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;CategoryColumnChart</span> <span class="attr">ariaLabel</span>=<span class="str">"Item clicks by position: 1 gets 1,240"</span>
+  <span class="attr">columns</span>=<span class="str">{[{ key: '1', label: '1', value: 1240 }, { key: 'more', label: 'more', value: 620 }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>columns</code></td><td><code>{ key, label, value, title? }[]</code>; <code>value</code> is a number, or <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart; include the main numbers (required)</td><td></td></tr>
+        <tr><td><code>color</code></td><td>any CSS colour or <code>var(--token)</code></td><td><code>var(--vs-chart-line-primary)</code></td></tr>
+        <tr><td><code>showValues</code></td><td>write each value above its column</td><td><code>true</code></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the values</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>height</code></td><td>plot height in px</td><td><code>160</code></td></tr>
+        <tr><td><code>empty</code></td><td>text when there is nothing to draw</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Accessibility</h2>
+    <p>The plot is <code>role="img"</code> with your <code>ariaLabel</code>; put the main numbers in it. The category labels are visible text. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>

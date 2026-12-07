@@ -146,6 +146,8 @@ export { WeeklyLineChart, weeklyLineRuns, weeklyLineX } from './components/Weekl
 export type { WeeklyLineChartProps } from './components/WeeklyLineChart';
 export { StackedBarRows, stackedRowTotal, stackedRowWidths, stackedRowsColor, STACKED_ROWS_MISSING } from './components/StackedBarRows';
 export type { StackedBarRowsProps, StackedBarRowsPart, StackedBarRowsRow } from './components/StackedBarRows';
+export { CategoryColumnChart, categoryColumnHeights, categoryColumnValue } from './components/CategoryColumnChart';
+export type { CategoryColumnChartProps, CategoryColumn } from './components/CategoryColumnChart';
 
 export { AnimatedNumber, ANIMATED_NUMBER_MS } from './components/AnimatedNumber';
 export { LiveDot } from './components/LiveDot';
