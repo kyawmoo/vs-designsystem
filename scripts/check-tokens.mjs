@@ -226,6 +226,11 @@ needRule('.vs-rings__legend-label', 'color: var(--vs-color-text-body)');
 needRule('.vs-rings__legend-value', 'color: var(--vs-color-text-heading)');
 needRule('.vs-rings__empty', 'color: var(--vs-color-text-body)');
 
+// WeeklyLineChart (7 Dec 2026, issue #183): the running week is dashed with a hollow dot.
+needRule('.vs-weekly-line__line--running', 'stroke-dasharray: 4 4');
+needRule('.vs-weekly-line__dot--running', 'background: var(--vs-color-surface)');
+needRule('.vs-weekly-line__empty', 'color: var(--vs-color-text-body)');
+
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
 need('rank pill: dark text on the lime pill', '--vs-color-brand-secondary', '--vs-color-brand-accent', 4.5);

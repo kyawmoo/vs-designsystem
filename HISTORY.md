@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - WeeklyLineChart (issue #183)
+
+- Asked: Master KMO: next chart ticket after the rings; one pull request per ticket.
+- Changed: new `react/src/components/WeeklyLineChart.tsx` (the line form of WeeklyColumnChart with the same props plus `area`; one line per series, not stacked; one empty future week, Today line and markers reuse the `vs-weekly-chart__` classes; a running week has a dashed segment and a hollow dot; a missing week breaks the line; `empty` text when nothing has a value); tests; `vs-weekly-line` CSS; check-tokens rules; docs page `components/weekly-line-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - RingsChart (issue #182)
 
 - Asked: Master KMO: next chart ticket after the category area chart; one pull request per ticket.

@@ -71,6 +71,7 @@
             { id: 'rings-chart', label: 'Rings Chart', href: '/components/rings-chart.html', icon: 'rings' },
             { id: 'stacked-bar', label: 'Stacked Bar', href: '/components/stacked-bar.html', icon: 'align-end-horizontal' },
             { id: 'weekly-column-chart', label: 'Weekly Column Chart', href: '/components/weekly-column-chart.html', icon: 'chart-column' },
+            { id: 'weekly-line-chart', label: 'Weekly Line Chart', href: '/components/weekly-line-chart.html', icon: 'area-chart' },
           ],
         },
         {

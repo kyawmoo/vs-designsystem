@@ -142,6 +142,8 @@ export type { ListRowProps } from './components/ListRow';
 export type { MobileTabBarProps, MobileTabBarItem, MobileTabBarIcon } from './components/MobileTabBar';
 export { WeeklyColumnChart } from './components/WeeklyColumnChart';
 export type { WeeklyColumnChartProps, WeeklyColumn, WeeklySeries, WeeklyMarker } from './components/WeeklyColumnChart';
+export { WeeklyLineChart, weeklyLineRuns, weeklyLineX } from './components/WeeklyLineChart';
+export type { WeeklyLineChartProps } from './components/WeeklyLineChart';
 
 export { AnimatedNumber, ANIMATED_NUMBER_MS } from './components/AnimatedNumber';
 export { LiveDot } from './components/LiveDot';
