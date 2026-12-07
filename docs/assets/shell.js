@@ -68,6 +68,7 @@
             { id: 'chevron-steps', label: 'Chevron Steps', href: '/components/chevron-steps.html', icon: 'chevrons-right' },
             { id: 'lollipop-chart', label: 'Lollipop Chart', href: '/components/lollipop-chart.html', icon: 'lollipop' },
             { id: 'category-area-chart', label: 'Category Area Chart', href: '/components/category-area-chart.html', icon: 'area-chart' },
+            { id: 'category-column-chart', label: 'Category Column Chart', href: '/components/category-column-chart.html', icon: 'chart-column' },
             { id: 'rings-chart', label: 'Rings Chart', href: '/components/rings-chart.html', icon: 'rings' },
             { id: 'stacked-bar', label: 'Stacked Bar', href: '/components/stacked-bar.html', icon: 'align-end-horizontal' },
             { id: 'stacked-bar-rows', label: 'Stacked Bar Rows', href: '/components/stacked-bar-rows.html', icon: 'align-end-horizontal' },

@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - CategoryColumnChart (issue #176)
+
+- Asked: Master KMO: last DS chart ticket of the Measurement set; one pull request per ticket.
+- Changed: new `react/src/components/CategoryColumnChart.tsx` (one column per category, one slot each: no empty future slot and no Today line; value above each column, `showValues` to hide; a missing value is a gap; `empty` text when nothing has a value; end values line up with the outer edges). WeeklyColumnChart and BarChart are unchanged (out of scope). Tests; `vs-category-columns` CSS; check-tokens rules; docs page `components/category-column-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - StackedBarRows (issue #184)
 
 - Asked: Master KMO: next chart ticket after the weekly line chart; one pull request per ticket.
