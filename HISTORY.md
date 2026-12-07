@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - WaffleChart (issue #181)
+
+- Asked: Master KMO: next chart ticket after the gauge; one pull request per ticket.
+- Changed: new `react/src/components/WaffleChart.tsx` (10 by 10 grid, each square 1 percent, largest remainder so squares total 100, legend of name, amount and share, "<1%" for a part too small for a square, `empty` text when nothing to draw); tests; `vs-waffle` CSS; check-tokens rules; docs page `components/waffle-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - GaugeChart (issue #178)
 
 - Asked: Master KMO: build the chart styles the Reports Measurement redesign lacks, one pull request per ticket, gauge (#178) and waffle (#181) first.
