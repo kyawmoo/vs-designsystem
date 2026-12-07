@@ -73,6 +73,8 @@ export { BreakdownList } from './components/BreakdownList';
 export type { BreakdownListProps, BreakdownRow } from './components/BreakdownList';
 export { DonutChart } from './components/DonutChart';
 export type { DonutChartProps, DonutSegment } from './components/DonutChart';
+export { GaugeChart, gaugeShare, gaugePercentText } from './components/GaugeChart';
+export type { GaugeChartProps } from './components/GaugeChart';
 export { RankPill } from './components/RankPill';
 export type { RankPillProps, RankPillTone } from './components/RankPill';
 

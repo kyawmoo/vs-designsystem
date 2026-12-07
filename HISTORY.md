@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - GaugeChart (issue #178)
+
+- Asked: Master KMO: build the chart styles the Reports Measurement redesign lacks, one pull request per ticket, gauge (#178) and waffle (#181) first.
+- Changed: new `react/src/components/GaugeChart.tsx` (half circle, `part` of `whole`, percentage inside the arc, optional caption, legend of the part and the rest with amounts; a missing, negative or non-finite number, a whole of 0 or a part above the whole draws the empty gauge, never 0%); CSS block `vs-gauge` in `styles.css` (draw-in, off under reduced motion; tokens only); checks in `scripts/check-tokens.mjs`; tests; docs page `components/gauge-chart.html` + menu (gauge icon).
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox; the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-11-29 - Cascade `items`: several grids in one flow
 
 - Asked: Master KMO: apply Cascade to the Reports Overview page; decision (c): first let one cascade play the cards of several grids as one flow (the Overview desktop has four grids with different columns), then use it there.

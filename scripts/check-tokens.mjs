@@ -183,6 +183,15 @@ needRule('.vs-donut__center-caption', 'color: var(--vs-color-text-body)');
 needRule('.vs-donut__legend-label', 'color: var(--vs-color-text-body)');
 needRule('.vs-donut__legend-pct', 'color: var(--vs-color-text-heading)');
 
+// GaugeChart (7 Dec 2026, issue #178): the arc draws in and stops under reduced motion; the texts use the heading and body colours.
+needPattern(/\.vs-gauge__arc\s*\{\s*animation:\s*vs-gauge-draw[^;]*;/, 'the .vs-gauge__arc draw-in animation is missing');
+needPattern(/@keyframes vs-gauge-draw\s*\{\s*from\s*\{\s*stroke-dasharray:\s*0 100;/, '@keyframes vs-gauge-draw must start from an empty dash');
+needPattern(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.vs-gauge__arc\s*\{\s*animation:\s*none;/, 'the gauge draw-in must be switched off under prefers-reduced-motion');
+needRule('.vs-gauge__value', 'color: var(--vs-color-text-heading)');
+needRule('.vs-gauge__caption', 'color: var(--vs-color-text-body)');
+needRule('.vs-gauge__legend-label', 'color: var(--vs-color-text-body)');
+needRule('.vs-gauge__legend-value', 'color: var(--vs-color-text-heading)');
+
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
 need('rank pill: dark text on the lime pill', '--vs-color-brand-secondary', '--vs-color-brand-accent', 4.5);

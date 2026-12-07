@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gauge Chart — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+  .demo-gauge { display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem; max-width: 100%; font-family: var(--vs-font-family); }
+  .demo-gauge-dial { position: relative; flex: none; max-width: 100%; } .demo-gauge-dial svg { display: block; }
+  .demo-gauge-center { position: absolute; left: 22%; right: 22%; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
+  .demo-gauge-value { font-size: 1.5rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--vs-color-text-heading); }
+  .demo-gauge-caption { font-size: 12px; color: var(--vs-color-text-body); }
+  .demo-gauge-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; font-size: 13px; }
+  .demo-gauge-legend-item { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .demo-gauge-swatch { flex: none; width: 10px; height: 10px; border-radius: calc(var(--vs-radius-xs) - 2px); }
+  .demo-gauge-legend-label { color: var(--vs-color-text-body); } .demo-gauge-legend-value { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--vs-color-text-heading); }
+</style>
+</head>
+<body data-page="gauge-chart">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Gauge Chart</p>
+    <h1>Gauge Chart</h1>
+    <p class="vs-docs-hero-lede">
+      One share of a whole as a half circle, the percentage inside the arc, an optional caption under it and a legend of the part and the rest (issue #178). React only; plain SVG, no chart library.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/GaugeChart.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <p>Searches that found nothing: 37 of 220.</p>
+    <div class="vs-docs-preview"><div class="demo-gauge"><div class="demo-gauge-dial" style="width:200px"><svg viewBox="0 0 120 66" width="100%" role="img" aria-label="Searches that found nothing: 37 of 220" focusable="false"><path class="demo-gauge-track" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-meter-track)" stroke-width="12" stroke-linecap="round"></path><path class="demo-gauge-arc" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-chart-donut-1)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="16.818181818181817 100"><title>Found nothing: 37 of 220 (16.8%)</title></path></svg><div class="demo-gauge-center"><strong class="demo-gauge-value">16.8%</strong></div></div><span class="demo-gauge-caption">of searches found nothing</span><ul class="demo-gauge-legend"><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Found nothing</span><span class="demo-gauge-legend-value">37</span></li><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-meter-track)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Found something</span><span class="demo-gauge-legend-value">183</span></li></ul></div></div>
+
+    <h2>Own colour, no caption</h2>
+    <p><code>color</code> takes any token, for example <code>var(--vs-chart-donut-4)</code>.</p>
+    <div class="vs-docs-preview"><div class="demo-gauge"><div class="demo-gauge-dial" style="width:160px"><svg viewBox="0 0 120 66" width="100%" role="img" aria-label="Members: 85 of 100" focusable="false"><path class="demo-gauge-track" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-meter-track)" stroke-width="12" stroke-linecap="round"></path><path class="demo-gauge-arc" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-chart-donut-4)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="85 100"><title>Members: 85 of 100 (85%)</title></path></svg><div class="demo-gauge-center"><strong class="demo-gauge-value">85%</strong></div></div><ul class="demo-gauge-legend"><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-chart-donut-4)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Members</span><span class="demo-gauge-legend-value">85</span></li><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-meter-track)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Guests</span><span class="demo-gauge-legend-value">15</span></li></ul></div></div>
+
+    <h2>Empty, and a real zero</h2>
+    <div class="vs-docs-preview" style="gap:48px;flex-wrap:wrap"><div class="demo-gauge"><div class="demo-gauge-dial" style="width:160px"><svg viewBox="0 0 120 66" width="100%" role="img" aria-label="No searches" focusable="false"><path class="demo-gauge-track" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-meter-track)" stroke-width="12" stroke-linecap="round"></path></svg><div class="demo-gauge-center"><span class="demo-gauge-caption">No searches yet</span></div></div></div><div class="demo-gauge"><div class="demo-gauge-dial" style="width:160px"><svg viewBox="0 0 120 66" width="100%" role="img" aria-label="Found nothing: 0 of 50" focusable="false"><path class="demo-gauge-track" d="M 16 58 A 44 44 0 0 1 104 58" fill="none" stroke="var(--vs-meter-track)" stroke-width="12" stroke-linecap="round"></path></svg><div class="demo-gauge-center"><strong class="demo-gauge-value">0%</strong></div></div><ul class="demo-gauge-legend"><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Found nothing</span><span class="demo-gauge-legend-value">0</span></li><li class="demo-gauge-legend-item"><span class="demo-gauge-swatch" style="background:var(--vs-meter-track)" aria-hidden="true"></span><span class="demo-gauge-legend-label">Found something</span><span class="demo-gauge-legend-value">50</span></li></ul></div></div>
+    <div class="vs-docs-callout"><p>A missing part or whole, a whole of 0, a negative or non-finite number, or a part above the whole draws the empty track with the <code>empty</code> text: never a made-up 0% and never NaN. A real 0 of a real whole is a true zero: it says 0% and draws no arc.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { GaugeChart } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;GaugeChart</span> <span class="attr">part</span>=<span class="str">{37}</span> <span class="attr">whole</span>=<span class="str">{220}</span> <span class="attr">partLabel</span>=<span class="str">"Found nothing"</span> <span class="attr">restLabel</span>=<span class="str">"Found something"</span>
+  <span class="attr">caption</span>=<span class="str">"of searches found nothing"</span> <span class="attr">ariaLabel</span>=<span class="str">"Searches that found nothing: 37 of 220"</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>part</code> / <code>whole</code></td><td>the share drawn is part ÷ whole</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart (required)</td><td></td></tr>
+        <tr><td><code>partLabel</code> / <code>restLabel</code></td><td>legend names; leave <code>restLabel</code> out for a one-item legend</td><td> / none</td></tr>
+        <tr><td><code>caption</code></td><td>small text under the percentage</td><td>none</td></tr>
+        <tr><td><code>color</code></td><td>any CSS colour or token</td><td><code>var(--vs-chart-donut-1)</code></td></tr>
+        <tr><td><code>size</code></td><td>width in px</td><td><code>200</code></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the amounts in the legend and hover text</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>empty</code></td><td>text of the empty gauge</td><td>"No data"</td></tr>
+        <tr><td><code>legend</code></td><td>show the legend</td><td><code>true</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Motion</h2>
+    <p>The arc draws in once (0.8s). Under <code>prefers-reduced-motion: reduce</code> it does not move (<code>scripts/check-tokens.mjs</code> keeps that rule). The examples on this page are static.</p>
+
+    <h2>Accessibility</h2>
+    <p>The gauge is <code>role="img"</code> with your <code>ariaLabel</code>. The percentage, the caption and the legend (swatch, name, amount) are real text; the swatches are decorative. The arc has a native hover text ("Found nothing: 37 of 220 (16.8%)"). The rest is the meter track colour, so the part is always the coloured one. Percentages show one decimal when they are not whole.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>
