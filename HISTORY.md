@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - LollipopChart (issue #179)
+
+- Asked: Master KMO: next chart ticket after the chevron steps; one pull request per ticket.
+- Changed: new `react/src/components/LollipopChart.tsx` (line ending in a dot; `horizontal` ranked rows with label and value, `vertical` weeks with labels below; running week = hollow dot, "*" after its label and a note; missing value = gap or dash, never 0; `empty` text when nothing has a value); tests; `vs-lollipop` CSS; check-tokens rules; docs page `components/lollipop-chart.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - ChevronSteps (issue #177)
 
 - Asked: Master KMO: next chart ticket after the waffle; one pull request per ticket.

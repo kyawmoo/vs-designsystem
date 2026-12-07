@@ -1321,6 +1321,124 @@
   border: 0;
 }
 
+/* LollipopChart (7 Dec 2026, issue #179). A thin line ending in a dot; horizontal ranked rows or vertical weeks. A running week has a
+   hollow dot and "*" after its label. The colour comes in as --vs-lollipop-color (default --vs-chart-line-primary). No motion. */
+.vs-lollipop {
+  --vs-lollipop-dot: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vs-font-family);
+}
+.vs-lollipop--horizontal .vs-lollipop__plot {
+  display: grid;
+  gap: 0.5rem;
+}
+.vs-lollipop__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+}
+.vs-lollipop__label {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.vs-lollipop__track {
+  position: relative;
+  height: var(--vs-lollipop-dot);
+  margin-right: calc(var(--vs-lollipop-dot) / 2);
+}
+.vs-lollipop__stick {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--vs-lollipop-color);
+}
+.vs-lollipop__dot {
+  position: absolute;
+  width: var(--vs-lollipop-dot);
+  height: var(--vs-lollipop-dot);
+  box-sizing: border-box;
+  border: 2px solid var(--vs-lollipop-color);
+  border-radius: 50%;
+  background: var(--vs-lollipop-color);
+}
+.vs-lollipop--horizontal .vs-lollipop__dot {
+  top: 0;
+  transform: translateX(-50%);
+}
+.vs-lollipop__dot--running {
+  background: var(--vs-color-surface);
+}
+.vs-lollipop__value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.vs-lollipop__row--gap .vs-lollipop__value {
+  font-weight: 400;
+  color: var(--vs-color-text-body);
+}
+.vs-lollipop--vertical .vs-lollipop__plot {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--vs-chart-grid);
+}
+.vs-lollipop__col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+}
+.vs-lollipop__stem {
+  position: relative;
+  width: 2px;
+  background: var(--vs-lollipop-color);
+}
+.vs-lollipop--vertical .vs-lollipop__dot {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.vs-lollipop--vertical .vs-lollipop__value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -0.5rem);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.vs-lollipop__axis {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+.vs-lollipop__axis span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 11px;
+  color: var(--vs-chart-axis-text);
+}
+.vs-lollipop__note {
+  margin: 0.625rem 0 0;
+  font-size: 12px;
+  color: var(--vs-color-text-body);
+}
+.vs-lollipop__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+
 /* RankPill (Task 6, 23 Nov 2026): the position of an item in a ranking. Lime with dark text (rank 1, 13:1), dark with white text
    (15.9:1), or white with dark text and a border. The visible text is hidden from screen readers; .vs-rank__sr is what they read. */
 .vs-rank {
