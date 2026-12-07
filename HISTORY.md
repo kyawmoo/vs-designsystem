@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-07 - StackedBarRows (issue #184)
+
+- Asked: Master KMO: next chart ticket after the weekly line chart; one pull request per ticket.
+- Changed: new `react/src/components/StackedBarRows.tsx` (one stacked bar per row on one shared scale, the largest total is the full track; label left, total right, one shared legend; a row with no value is a gap with a dash; a missing part is left out of its row; `empty` text when no row has a value; default colours dark, dark green, blue, grey). StackedBar itself is unchanged (out of scope). Tests; `vs-stacked-rows` CSS; check-tokens rules; docs page `components/stacked-bar-rows.html` and menu entry.
+- Checked: see the pull request.
+- Not verified: WebKit and Firefox locally (CI runs them); the swap into Reports (a separate Reports ticket after release).
+
+---
+
 ## 2026-12-07 - WeeklyLineChart (issue #183)
 
 - Asked: Master KMO: next chart ticket after the rings; one pull request per ticket.
