@@ -1186,6 +1186,64 @@
   color: var(--vs-color-text-heading);
 }
 
+/* WaffleChart (7 Dec 2026, issue #181). 100 squares in a 10 by 10 grid, each 1 percent; the legend is plain text. No motion. */
+.vs-waffle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  font-family: var(--vs-font-family);
+}
+.vs-waffle__grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+.vs-waffle__cell {
+  border-radius: 2px;
+}
+.vs-waffle__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.vs-waffle__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  font-size: 13px;
+}
+.vs-waffle__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vs-waffle__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.vs-waffle__legend-label {
+  color: var(--vs-color-text-body);
+}
+.vs-waffle__legend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.vs-waffle__legend-pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-body);
+}
+
 /* RankPill (Task 6, 23 Nov 2026): the position of an item in a ranking. Lime with dark text (rank 1, 13:1), dark with white text
    (15.9:1), or white with dark text and a border. The visible text is hidden from screen readers; .vs-rank__sr is what they read. */
 .vs-rank {

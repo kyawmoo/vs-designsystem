@@ -75,6 +75,8 @@ export { DonutChart } from './components/DonutChart';
 export type { DonutChartProps, DonutSegment } from './components/DonutChart';
 export { GaugeChart, gaugeShare, gaugePercentText } from './components/GaugeChart';
 export type { GaugeChartProps } from './components/GaugeChart';
+export { WaffleChart, waffleAmount, waffleSquares } from './components/WaffleChart';
+export type { WaffleChartProps, WafflePart } from './components/WaffleChart';
 export { RankPill } from './components/RankPill';
 export type { RankPillProps, RankPillTone } from './components/RankPill';
 
