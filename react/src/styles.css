@@ -1102,6 +1102,90 @@
   }
 }
 
+/* GaugeChart (7 Dec 2026, issue #178). One share of a whole as a half circle drawn with SVG paths; the middle and the legend are
+   plain text. The arc draws in once; under reduced motion it does not move. */
+.vs-gauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  font-family: var(--vs-font-family);
+}
+.vs-gauge__dial {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+}
+.vs-gauge__dial svg {
+  display: block;
+}
+.vs-gauge__arc {
+  animation: vs-gauge-draw 800ms ease-out backwards;
+}
+@keyframes vs-gauge-draw {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-gauge__arc {
+    animation: none;
+  }
+}
+.vs-gauge__center {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.vs-gauge__value {
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.vs-gauge__caption {
+  font-size: 12px;
+  color: var(--vs-color-text-body);
+}
+.vs-gauge__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  font-size: 13px;
+}
+.vs-gauge__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vs-gauge__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--vs-radius-xs) - 2px);
+}
+.vs-gauge__legend-label {
+  color: var(--vs-color-text-body);
+}
+.vs-gauge__legend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+
 /* RankPill (Task 6, 23 Nov 2026): the position of an item in a ranking. Lime with dark text (rank 1, 13:1), dark with white text
    (15.9:1), or white with dark text and a border. The visible text is hidden from screen readers; .vs-rank__sr is what they read. */
 .vs-rank {
