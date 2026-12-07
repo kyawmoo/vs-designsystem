@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stacked Bar Rows — VectorSticker Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<style>
+.demo-stacked-rows {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: var(--vs-font-family);
+}
+.demo-stacked-rows__plot {
+  display: grid;
+  gap: 0.5rem;
+}
+.demo-stacked-rows__row {
+  display: grid;
+  grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) minmax(2.5rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+}
+.demo-stacked-rows__label {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+.demo-stacked-rows__track {
+  display: block;
+  height: 1.125rem;
+}
+.demo-stacked-rows__bar {
+  display: flex;
+  height: 100%;
+  border-radius: var(--vs-radius-xs);
+  overflow: hidden;
+}
+.demo-stacked-rows__part {
+  height: 100%;
+}
+.demo-stacked-rows__total {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vs-color-text-heading);
+}
+.demo-stacked-rows__row--gap .demo-stacked-rows__total {
+  font-weight: 400;
+  color: var(--vs-color-text-body);
+}
+.demo-stacked-rows__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 13px;
+}
+.demo-stacked-rows__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.demo-stacked-rows__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--vs-radius-xs) - 2px);
+}
+.demo-stacked-rows__legend-label {
+  color: var(--vs-color-text-body);
+}
+.demo-stacked-rows__empty {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: var(--vs-color-text-body);
+}
+/* Docs only: the preview card scrolls sideways with no padding, which would clip the last legend row. */
+.vs-docs-preview > .demo-stacked-rows { box-sizing: border-box; padding: 2px; }
+</style>
+</head>
+<body data-page="stacked-bar-rows">
+<div id="vs-docs-sidebar-mount"></div>
+<main class="vs-docs-main">
+  <div class="vs-docs-hero">
+    <div class="vs-docs-hero-inner">
+    <p class="vs-docs-hero-eyebrow">Components <strong>//</strong> Stacked Bar Rows</p>
+    <h1>Stacked Bar Rows</h1>
+    <p class="vs-docs-hero-lede">
+      One stacked bar per row (per week), every row on one shared scale, so the length shows the volume (issue #184). <a href="/components/stacked-bar.html">Stacked Bar</a> always fills its track; use this when the rows should be compared. React only; plain markup.
+      Added 7 Dec 2026. Implemented in <code>react/src/components/StackedBarRows.tsx</code>.
+    </p>
+    </div>
+  </div>
+  <div class="vs-docs-canvas">
+  <div class="vs-docs-content">
+    <h2>Default</h2>
+    <p>Downloads per week by type. 30 Nov has the largest total, so it is the full track; every other week is as long as its share of that.</p>
+    <div class="vs-docs-preview"><div class="demo-stacked-rows"><div class="demo-stacked-rows__plot" role="img" aria-label="Downloads per week: 9 Nov 160, 16 Nov 120, 23 Nov 80, 30 Nov 210, 7 Dec 45 so far"><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">9 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:76.2%"><span class="demo-stacked-rows__part" style="width:68.8%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:25%;background:var(--vs-chart-donut-2)"></span><span class="demo-stacked-rows__part" style="width:6.3%;background:var(--vs-chart-donut-4)"></span></span></span><span class="demo-stacked-rows__total">160</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">16 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:57.1%"><span class="demo-stacked-rows__part" style="width:66.7%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:25%;background:var(--vs-chart-donut-2)"></span><span class="demo-stacked-rows__part" style="width:8.3%;background:var(--vs-chart-donut-4)"></span></span></span><span class="demo-stacked-rows__total">120</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">23 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:38.1%"><span class="demo-stacked-rows__part" style="width:62.5%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:31.3%;background:var(--vs-chart-donut-2)"></span><span class="demo-stacked-rows__part" style="width:6.3%;background:var(--vs-chart-donut-4)"></span></span></span><span class="demo-stacked-rows__total">80</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">30 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:100%"><span class="demo-stacked-rows__part" style="width:71.4%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:21.4%;background:var(--vs-chart-donut-2)"></span><span class="demo-stacked-rows__part" style="width:7.1%;background:var(--vs-chart-donut-4)"></span></span></span><span class="demo-stacked-rows__total">210</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">7 Dec (so far)</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:21.4%"><span class="demo-stacked-rows__part" style="width:66.7%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:26.7%;background:var(--vs-chart-donut-2)"></span><span class="demo-stacked-rows__part" style="width:6.7%;background:var(--vs-chart-donut-4)"></span></span></span><span class="demo-stacked-rows__total">45</span></div></div><ul class="demo-stacked-rows__legend"><li class="demo-stacked-rows__legend-item"><span class="demo-stacked-rows__swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-stacked-rows__legend-label">File on our site</span></li><li class="demo-stacked-rows__legend-item"><span class="demo-stacked-rows__swatch" style="background:var(--vs-chart-donut-2)" aria-hidden="true"></span><span class="demo-stacked-rows__legend-label">Link elsewhere</span></li><li class="demo-stacked-rows__legend-item"><span class="demo-stacked-rows__swatch" style="background:var(--vs-chart-donut-4)" aria-hidden="true"></span><span class="demo-stacked-rows__legend-label">Custom design</span></li></ul></div></div>
+
+    <h2>Missing week and missing part</h2>
+    <p>23 Nov has no data: no bar and a dash, never 0. 30 Nov has no link count: only the file part is drawn and the total counts only what is there.</p>
+    <div class="vs-docs-preview"><div class="demo-stacked-rows"><div class="demo-stacked-rows__plot" role="img" aria-label="Downloads per week, 23 Nov not tracked"><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">9 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:100%"><span class="demo-stacked-rows__part" style="width:75%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:25%;background:var(--vs-chart-donut-2)"></span></span></span><span class="demo-stacked-rows__total">16</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">16 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:50%"><span class="demo-stacked-rows__part" style="width:75%;background:var(--vs-chart-donut-1)"></span><span class="demo-stacked-rows__part" style="width:25%;background:var(--vs-chart-donut-2)"></span></span></span><span class="demo-stacked-rows__total">8</span></div><div class="demo-stacked-rows__row demo-stacked-rows__row--gap"><span class="demo-stacked-rows__label">23 Nov</span><span class="demo-stacked-rows__track"></span><span class="demo-stacked-rows__total">–</span></div><div class="demo-stacked-rows__row"><span class="demo-stacked-rows__label">30 Nov</span><span class="demo-stacked-rows__track"><span class="demo-stacked-rows__bar" style="width:56.3%"><span class="demo-stacked-rows__part" style="width:100%;background:var(--vs-chart-donut-1)"></span></span></span><span class="demo-stacked-rows__total">9</span></div></div><ul class="demo-stacked-rows__legend"><li class="demo-stacked-rows__legend-item"><span class="demo-stacked-rows__swatch" style="background:var(--vs-chart-donut-1)" aria-hidden="true"></span><span class="demo-stacked-rows__legend-label">File on our site</span></li><li class="demo-stacked-rows__legend-item"><span class="demo-stacked-rows__swatch" style="background:var(--vs-chart-donut-2)" aria-hidden="true"></span><span class="demo-stacked-rows__legend-label">Link elsewhere</span></li></ul></div></div>
+
+    <h2>Empty</h2>
+    <div class="vs-docs-preview"><div class="demo-stacked-rows"><p class="demo-stacked-rows__empty">No downloads in this range</p></div></div>
+    <div class="vs-docs-callout"><p>No rows, or no row with a value, shows only the <code>empty</code> text. A negative or non-finite value counts as missing.</p></div>
+
+    <h2>Usage — React</h2>
+    <div class="vs-docs-code-block"><span class="tag">import</span> { StackedBarRows } <span class="tag">from</span> <span class="str">'@vectorsticker/design-system'</span>;
+
+<span class="tag">&lt;StackedBarRows</span> <span class="attr">ariaLabel</span>=<span class="str">"Downloads per week: 16 and 8"</span>
+  <span class="attr">parts</span>=<span class="str">{[{ key: 'file', label: 'File on our site' }, { key: 'link', label: 'Link elsewhere' }]}</span>
+  <span class="attr">rows</span>=<span class="str">{[{ key: 'w1', label: '9 Nov', values: [12, 4] }, { key: 'w2', label: '16 Nov', values: [6, 2] }]}</span> <span class="tag">/&gt;</span></div>
+
+    <h2>Props</h2>
+    <div class="demo-scroll"><table class="vs-docs-table">
+      <thead><tr><th>Prop</th><th>Values</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>parts</code></td><td><code>{ key, label, color? }[]</code>: the stacked parts, also the legend</td><td></td></tr>
+        <tr><td><code>rows</code></td><td><code>{ key, label, values, title? }[]</code>; <code>values</code> one per part, <code>null</code> when missing</td><td></td></tr>
+        <tr><td><code>ariaLabel</code></td><td>describes the chart; include the totals (required)</td><td></td></tr>
+        <tr><td><code>formatValue</code></td><td>formats the totals</td><td><code>toLocaleString('en-US')</code></td></tr>
+        <tr><td><code>legend</code></td><td><code>bottom</code> | <code>none</code></td><td><code>bottom</code></td></tr>
+        <tr><td><code>empty</code></td><td>text when there is nothing to draw</td><td>"No data"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Colours</h2>
+    <p>Parts use <code>--vs-chart-donut-1</code>, <code>-2</code>, <code>-4</code> and <code>-5</code> (dark, dark green, blue, grey) in order; a part can bring its own <code>color</code>.</p>
+
+    <h2>Accessibility</h2>
+    <p>The rows are <code>role="img"</code> with your <code>ariaLabel</code>; put the totals in it. The legend is real text. No motion.</p>
+  </div>
+  </div>
+</main>
+<script src="/assets/shell.js"></script>
+</body>
+</html>
