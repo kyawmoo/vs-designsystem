@@ -834,7 +834,7 @@
   display: grid;
   gap: 0.625rem;
   align-items: end;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   border-bottom: 1px solid var(--vs-chart-grid);
 }
 .vs-weekly-chart__col {
@@ -1764,7 +1764,7 @@
   display: grid;
   gap: 0.375rem;
   align-items: end;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   border-bottom: 1px solid var(--vs-chart-grid);
 }
 .vs-category-columns__col {

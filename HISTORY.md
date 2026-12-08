@@ -6,6 +6,15 @@ what happened, so a new session can catch up from this file plus `git log`. New 
 
 ---
 
+## 2026-12-08 - Fix: WeeklyColumnChart plot margin changed by mistake
+
+- Asked: Master KMO chose to swap the new charts into Reports; before raising the Reports lock, the diff of every existing rule was checked.
+- Found: the CategoryColumnChart change (#176) replaced the first `margin-top: 1.25rem` it matched, which was `.vs-weekly-chart__plot`, not `.vs-category-columns__plot`. WeeklyColumnChart got 1.5rem; the new chart kept 1.25rem. Reports was not affected (its lock pins an older commit).
+- Changed: `.vs-weekly-chart__plot` back to 1.25rem, `.vs-category-columns__plot` to 1.5rem (as the docs page already had); two check-tokens rules guard both.
+- Checked: see the pull request.
+
+---
+
 ## 2026-12-07 - CategoryColumnChart (issue #176)
 
 - Asked: Master KMO: last DS chart ticket of the Measurement set; one pull request per ticket.
