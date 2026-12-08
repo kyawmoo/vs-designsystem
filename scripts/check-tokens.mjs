@@ -241,6 +241,10 @@ needRule('.vs-stacked-rows__empty', 'color: var(--vs-color-text-body)');
 needRule('.vs-category-columns__value', 'color: var(--vs-color-text-heading)');
 needRule('.vs-category-columns__axis span', 'color: var(--vs-chart-axis-text)');
 needRule('.vs-category-columns__empty', 'color: var(--vs-color-text-body)');
+// Room for the value over the tallest column; the WeeklyColumnChart plot keeps its own 1.25rem (fixed 8 Dec 2026: the
+// CategoryColumnChart change had moved the WeeklyColumnChart margin by mistake).
+needRule('.vs-category-columns__plot', 'margin-top: 1.5rem');
+needRule('.vs-weekly-chart__plot', 'margin-top: 1.25rem');
 
 // RankPill (Task 6, 23 Nov 2026): lime / dark / light pills from existing tokens only, every text on its fill at 4.5:1 or more,
 // round corners, and the spoken text kept out of sight.
